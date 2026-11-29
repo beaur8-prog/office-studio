@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "1.0.15",
+  "version": "1.0.16",
   "mode": "lithos-attachments",
   "releaseDistribution": "local-only",
-  "page": "https://sentence-durable-databases-toys.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a",
+  "page": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a",
   "files": [
     {
       "name": "Sheet-Studio-1.0.7-Android.apk",
@@ -13,7 +13,7 @@
       "href": "attachments/office-studio-android/Sheet-Studio-1.0.7-Android.apk",
       "resolved": "앱/attachments/office-studio-android/Sheet-Studio-1.0.7-Android.apk",
       "id": "f402c5332b97ce85057eeba82e180b9d",
-      "url": "https://sentence-durable-databases-toys.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/f402c5332b97ce85057eeba82e180b9d"
+      "url": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/f402c5332b97ce85057eeba82e180b9d"
     },
     {
       "name": "Sheet-Studio-Android-icon.png",
@@ -24,7 +24,7 @@
       "resolved": "앱/attachments/office-studio-android/Sheet-Studio-Android-icon.png",
       "id": "ac77f20cc171abeeb1ada9a041765ec8",
       "type": "image/png",
-      "url": "https://sentence-durable-databases-toys.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/asset/ac77f20cc171abeeb1ada9a041765ec8"
+      "url": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/asset/ac77f20cc171abeeb1ada9a041765ec8"
     },
     {
       "name": "Slide-Studio-1.0.8-Android.apk",
@@ -34,7 +34,7 @@
       "href": "attachments/office-studio-android/Slide-Studio-1.0.8-Android.apk",
       "resolved": "앱/attachments/office-studio-android/Slide-Studio-1.0.8-Android.apk",
       "id": "c0b97697d671c5d9108f3f9e2d6823ed",
-      "url": "https://sentence-durable-databases-toys.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/c0b97697d671c5d9108f3f9e2d6823ed"
+      "url": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/c0b97697d671c5d9108f3f9e2d6823ed"
     },
     {
       "name": "Slide-Studio-Android-icon.png",
@@ -45,17 +45,17 @@
       "resolved": "앱/attachments/office-studio-android/Slide-Studio-Android-icon.png",
       "id": "ab9b75248d10c01762c2db02e95a1251",
       "type": "image/png",
-      "url": "https://sentence-durable-databases-toys.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/asset/ab9b75248d10c01762c2db02e95a1251"
+      "url": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/asset/ab9b75248d10c01762c2db02e95a1251"
     },
     {
-      "name": "Word-Studio-1.0.7-Android.apk",
-      "bytes": 38193197,
-      "sha256": "eaa7fbd58f45aa089a6355a7923b0e4e798ecda973edc2cdb87e9cdd0d3a50fa",
+      "name": "Word-Studio-1.0.8-Android.apk",
+      "bytes": 38425093,
+      "sha256": "4aa28ed28cff7a11e4c0b2866b1ad5aca95e9111c5661bb39209156c12291c90",
       "source": "local-release-file",
-      "href": "attachments/office-studio-android/Word-Studio-1.0.7-Android.apk",
-      "resolved": "앱/attachments/office-studio-android/Word-Studio-1.0.7-Android.apk",
-      "id": "461e852141599c73bf96fd254bed5071",
-      "url": "https://sentence-durable-databases-toys.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/461e852141599c73bf96fd254bed5071"
+      "href": "attachments/office-studio-android/Word-Studio-1.0.8-Android.apk",
+      "resolved": "앱/attachments/office-studio-android/Word-Studio-1.0.8-Android.apk",
+      "id": "5a9f9deeb76d02045b4590d61f2a10e3",
+      "url": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/5a9f9deeb76d02045b4590d61f2a10e3"
     },
     {
       "name": "Word-Studio-Android-icon.png",
@@ -66,37 +66,37 @@
       "resolved": "앱/attachments/office-studio-android/Word-Studio-Android-icon.png",
       "id": "7001360569998b4b283256d92c12bb77",
       "type": "image/png",
-      "url": "https://sentence-durable-databases-toys.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/asset/7001360569998b4b283256d92c12bb77"
+      "url": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/asset/7001360569998b4b283256d92c12bb77"
     },
     {
       "name": "BUILD-android.json",
       "bytes": 4181,
-      "sha256": "a79c9db6cf9ef145bc4c6c77e03bbd69e599e7dc8c54e1e766258f3a4f9ab41b",
+      "sha256": "3f202a266f1d01d28f1266ef7a2aeea32f4b1fc94e1ce92c7cd2210bfcd8164c",
       "source": "local-build-metadata",
-      "href": "attachments/office-studio-android/1.0.15/BUILD-android.json",
-      "resolved": "앱/attachments/office-studio-android/1.0.15/BUILD-android.json",
-      "id": "80db53b0133d61fbeb09c26c6fae526a",
-      "url": "https://sentence-durable-databases-toys.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/80db53b0133d61fbeb09c26c6fae526a"
+      "href": "attachments/office-studio-android/1.0.16/BUILD-android.json",
+      "resolved": "앱/attachments/office-studio-android/1.0.16/BUILD-android.json",
+      "id": "d4b4551ee7265399a0366d7eac06dbea",
+      "url": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/d4b4551ee7265399a0366d7eac06dbea"
     },
     {
       "name": "SHA256SUMS-android.txt",
       "bytes": 465,
-      "sha256": "77a81d747690265a57ab032087f62615ce4681d04e15de015f907b318ae65554",
+      "sha256": "da104d0975c326dd703c1f31a0287c7536d97604b19971a7b834f4a198bf67b2",
       "source": "local-build-metadata",
-      "href": "attachments/office-studio-android/1.0.15/SHA256SUMS-android.txt",
-      "resolved": "앱/attachments/office-studio-android/1.0.15/SHA256SUMS-android.txt",
-      "id": "1377edfed0567e2069a2f5b1da56239e",
-      "url": "https://sentence-durable-databases-toys.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/1377edfed0567e2069a2f5b1da56239e"
+      "href": "attachments/office-studio-android/1.0.16/SHA256SUMS-android.txt",
+      "resolved": "앱/attachments/office-studio-android/1.0.16/SHA256SUMS-android.txt",
+      "id": "627dc4da32b83abff7c83f678019dc97",
+      "url": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/627dc4da32b83abff7c83f678019dc97"
     },
     {
       "name": "BASIC-VERIFICATION.json",
-      "bytes": 1317,
-      "sha256": "588546b319d88263fa6e28cf53621a8b25347429d564df26b07e2b6d9f683457",
+      "bytes": 1170,
+      "sha256": "1e7fcfb159c859823460ddbf18cd361c6328ea16ffd31e877559f49e8b5b4945",
       "source": "local-basic-verification",
-      "href": "attachments/office-studio-android/1.0.15/BASIC-VERIFICATION.json",
-      "resolved": "앱/attachments/office-studio-android/1.0.15/BASIC-VERIFICATION.json",
-      "id": "a4c75c52a272b563081926a48181be73",
-      "url": "https://sentence-durable-databases-toys.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/a4c75c52a272b563081926a48181be73"
+      "href": "attachments/office-studio-android/1.0.16/BASIC-VERIFICATION.json",
+      "resolved": "앱/attachments/office-studio-android/1.0.16/BASIC-VERIFICATION.json",
+      "id": "b05eff4700949bf675c2e04c3c5d617a",
+      "url": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/b05eff4700949bf675c2e04c3c5d617a"
     },
     {
       "name": "ANDROID-VERIFICATION.json",
@@ -106,7 +106,7 @@
       "href": "attachments/office-studio-android/1.0.0/ANDROID-VERIFICATION.json",
       "resolved": "앱/attachments/office-studio-android/1.0.0/ANDROID-VERIFICATION.json",
       "id": "be79d99ad71bcfb37a4d977e5904e229",
-      "url": "https://sentence-durable-databases-toys.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/be79d99ad71bcfb37a4d977e5904e229"
+      "url": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/be79d99ad71bcfb37a4d977e5904e229"
     }
   ]
 }
