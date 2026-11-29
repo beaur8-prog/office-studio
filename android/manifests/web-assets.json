@@ -310,12 +310,12 @@
     "monochromeIcon": true
   },
   "word": {
-    "version": "1.0.7",
+    "version": "1.0.8",
     "assetFiles": [
       {
-        "path": "assets/AndroidApp-C_x1wpko.js",
+        "path": "assets/AndroidApp-C1VatOnk.js",
         "bytes": 40131,
-        "sha256": "096209443070a7303097f091291de1a8e416932ba3a8955e683185d145743ab5"
+        "sha256": "f0b1448d4150dd5716e05b2543adae392d3ee87462dc6e003598dbde0f49b6c4"
       },
       {
         "path": "assets/AndroidApp-D1FHhDhk.css",
@@ -323,14 +323,14 @@
         "sha256": "4fd89be1ad516c13486382d32ac1a0787d678571687e070767e8e95d918044fe"
       },
       {
-        "path": "assets/index-yV_ER3OD.css",
-        "bytes": 397865,
-        "sha256": "ac4c4461ff03379eca3e0d5911989e3e5ff0183a8890113228fbdec7138dd1aa"
+        "path": "assets/index-DiNz-I60.css",
+        "bytes": 403138,
+        "sha256": "fe3caf41e75b9c69cc9a23b01e3416d0890dc22c9908223405647a49e94527ec"
       },
       {
-        "path": "assets/index-zFaLvRbZ.js",
-        "bytes": 2128789,
-        "sha256": "c9537625f29921cfd0b05b611379bd205cfb0406d4f350fe6f2f350f3d93d61c"
+        "path": "assets/index-TCCT6R0k.js",
+        "bytes": 2429327,
+        "sha256": "ad4356f98bc27b38f75e78c97d66fb7863d349d2645f231ae5860826113387dc"
       },
       {
         "path": "assets/noto-sans-kr-0-400-normal-Dk1zEwO4.woff",
@@ -5323,9 +5323,9 @@
         "sha256": "7d5fb73b7ca67a6798101741f5d280a3d016a56a197afcd4199dbb57b4b82a21"
       },
       {
-        "path": "assets/reader-worker-BMqbjKHb.js",
-        "bytes": 380440,
-        "sha256": "d01ff71ebc2a74376fb58054523f6ac24175e795a6fefbc9f55354d94a056654"
+        "path": "assets/reader-worker-BIRnSj3S.js",
+        "bytes": 815699,
+        "sha256": "94140db9d0c8a4d49af16534533911daf69979a8aeeb7a5528813b5e0de6b081"
       },
       {
         "path": "assets/rhwp_bg-BYktiPu8.wasm",
@@ -5355,7 +5355,7 @@
       {
         "path": "index.html",
         "bytes": 473,
-        "sha256": "210ef3a5a13df75e376d6c1b72cd2774f55b3cd3b12f5c4d4c351b1bab3e41ca"
+        "sha256": "509676adfb15504b9496b5e30234b653bd271dd2a25d9a1201e133df6327f8d2"
       }
     ],
     "iconSourceSHA256": "45cd6cf1932e22c86ac0c975f73165ea164534cf2c9c57aa02b25897af63058f",

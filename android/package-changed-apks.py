@@ -108,7 +108,7 @@ build = {
 changes = {
     'sheet': '공통 확대·축소와 네이티브 트랙패드 핀치·Ctrl-wheel, 기존 인쇄·PDF 저장 유지',
     'slide': '최신 main으로 재빌드하고 파일 열기·저장, 개체 메뉴·인쇄·PDF 저장 유지',
-    'word': '최신 DOCX 줄 높이·표 쪽 나눔·반사 효과·문단 보존 개선과 기존 Android 기능 유지',
+    'word': '최신 HWP·DOCX 가져오기·저장, 표·열·페이지 배치와 문서 보존 개선 및 기존 Android 기능 유지',
 }
 day = datetime.datetime.now(ZoneInfo('Asia/Seoul')).strftime('%Y년 %m월 %d일')
 summary = ', '.join(a['name'] + ' **' + a['version'] + '**' for a in apps if a['rebuilt'])
@@ -147,7 +147,7 @@ for a in apps:
 usage_updates = {
     'sheet': '공통 확대·축소와 Android 네이티브 트랙패드 핀치·Ctrl-wheel 개선을 포함하며, 현재 시트·선택 영역 인쇄·PDF 저장도 유지합니다.',
     'slide': '최신 main으로 재빌드하고 기존 네이티브 파일 열기·저장, 개체 메뉴·접이식 발표 도구·인쇄·PDF 저장을 유지합니다.',
-    'word': '최신 DOCX 줄 높이·표 쪽 나눔·반사 효과·문단 보존 개선을 포함하며, 기존 Android 보기·편집·인쇄·PDF 저장을 유지합니다.',
+    'word': '최신 HWP·DOCX 가져오기·저장과 표·페이지 배치 개선을 포함하며, 기존 Android 보기·편집·인쇄·PDF 저장을 유지합니다.',
 }
 for a in apps:
     if a['rebuilt']:
