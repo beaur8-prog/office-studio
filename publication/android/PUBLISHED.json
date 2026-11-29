@@ -7,5 +7,14 @@
   "readOnly": true,
   "expiresAt": null,
   "downloadMode": "lithos-attachments",
-  "distribution": "local-only"
+  "distribution": "local-only",
+  "verifiedAt": "2026-11-29T11:24:44.156359+00:00",
+  "shareURLPreserved": false,
+  "shareTokenPreserved": true,
+  "previousURL": "https://sentence-durable-databases-toys.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a",
+  "visitorHistoryPreserved": true,
+  "copyLinkButtonVerified": true,
+  "publicAPKsVerified": 3,
+  "publicIconsVerified": 3,
+  "publicMetadataVerified": 4
 }
