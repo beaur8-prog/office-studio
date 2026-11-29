@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.0.15",
+  "version": "1.0.16",
   "versionCode": 2,
   "apps": {
     "sheet": {
@@ -21,11 +21,11 @@
     },
     "word": {
       "repository": "beaur8-prog/word-studio",
-      "ref": "codex/android-1.0.7",
-      "sourceCommit": "26d3dda219e164a1524753cd7e705b582828729a",
-      "version": "1.0.7",
-      "versionCode": 8,
-      "upstreamCommit": "c117be6a1b9d4164163bccb6e859c2eed2166b64"
+      "ref": "codex/android-1.0.8",
+      "sourceCommit": "ab6e364a1b51cf6c568c9682150aef918fd0f57f",
+      "version": "1.0.8",
+      "versionCode": 9,
+      "upstreamCommit": "ad17cd35525f96aab7cbb2b651070660a6df1380"
     }
   },
   "minSdk": 29,
@@ -40,7 +40,7 @@
     "status": "basic",
     "executed": true,
     "level": "basic",
-    "reason": "User requested basic source/browser/APK validation",
+    "reason": "Latest all-platform release with basic source/browser/APK verification",
     "nativeDeviceTests": false
   },
   "combinedZIP": false,

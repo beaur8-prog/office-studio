@@ -1,8 +1,12 @@
 # Office Studio Android · 로컬 첨부 배포
 
-현재 앱: Sheet 1.0.6 · Slide 1.0.7 · Word 1.0.5. 기존 Android 공유 주소를 유지합니다.
+현재 앱: Sheet 1.0.7 · Slide 1.0.8 · Word 1.0.8. 기존 Android 공유 주소를 유지합니다.
 
 Android는 **로컬에서 빌드·서명 → 파일·버전·서명·체크섬 확인 → 리토스 첨부 게시**로 배포합니다. GitHub 릴리스 생성, APK 업로드, APK 재다운로드는 하지 않습니다. 소스의 Git pull·commit·push와 버전 태그 관리는 그대로 사용합니다. `distribution-policy.json`으로 이 방식을 고정합니다.
+
+## Android 1.0.16 · 2026년 11월 29일 최신 소스
+
+Word 1.0.8/code9에 최신 HWP·DOCX 가져오기·저장과 표·페이지 배치 개선을 반영합니다. Sheet 1.0.7과 Slide 1.0.8은 검증된 기존 APK를 유지합니다. 개별 APK를 기존 리토스 페이지에 첨부하고 통합 ZIP은 제공하지 않습니다.
 
 ## Android 1.0.15 · Word 최신 레이아웃 소스
 
