@@ -31,7 +31,7 @@ async function main(){
 
 Sheet Studio·Slide Studio·Word Studio를 한 설치 파일로 설치합니다. 설치 화면의 **사용자화**에서 필요한 앱을 고를 수 있으며, 기본값은 세 앱 모두입니다.
 
-이번 배포에는 Sheet의 확대·축소·트랙패드·Ctrl+휠 개선과 Word의 최신 DOCX 서식·체크박스 상태·개요 수준 보존 수정을 포함합니다. Slide도 현재 main 소스로 새로 빌드했습니다.
+이번 배포에는 Word의 최신 HWP·DOCX 가져오기·저장, 표·열·페이지 배치와 문서 보존 개선을 반영했습니다. Sheet와 Slide는 코드 변경이 없어 현재 검증된 버전과 파일을 유지합니다.
 
 ## 1. 다운로드
 

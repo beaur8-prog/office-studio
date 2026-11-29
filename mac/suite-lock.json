@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "product": "Office Studio",
-  "version": "1.0.7",
-  "tag": "mac-v1.0.7",
+  "version": "1.0.8",
+  "tag": "mac-v1.0.8",
   "target": "mac-arm64",
   "apps": [
     {
@@ -34,15 +34,15 @@
     {
       "id": "word",
       "product": "Word Studio",
-      "version": "1.4.16",
+      "version": "1.4.18",
       "bundleId": "local.wordstudio.app",
       "asset": {
-        "filename": "Word-Studio-1.4.16-mac-arm64.zip",
-        "bytes": 155507904,
-        "sha256": "52a4e11d8b3d3c9a9672a59f59a43a3611cf7cf8adf807cd81870c3b4d7c3b73",
-        "url": "https://github.com/beaur8-prog/word-studio/releases/download/v1.4.16/Word-Studio-1.4.16-mac-arm64.zip"
+        "filename": "Word-Studio-1.4.18-mac-arm64.zip",
+        "bytes": 155766251,
+        "sha256": "d321203c789ca8f16afb6c125e388c13841a28d0898f7b6310fa417d0b8cd21d",
+        "url": "https://github.com/beaur8-prog/word-studio/releases/download/v1.4.18/Word-Studio-1.4.18-mac-arm64.zip"
       },
-      "sourceCommit": "08b7feeaf4b6d3198a65b62fc1cd9dc840acc5f8"
+      "sourceCommit": "8d3fce3d6b4fc33a8ecd07d59db8ee026c190466"
     }
   ]
 }
