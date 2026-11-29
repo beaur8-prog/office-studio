@@ -1,0 +1,619 @@
+{
+  "product": "Office Studio",
+  "windowsVersion": "1.0.13",
+  "macVersion": "1.0.8",
+  "androidVersion": "1.0.16",
+  "changedApps": [
+    "word"
+  ],
+  "retainedApps": [
+    "sheet",
+    "slide"
+  ],
+  "sources": {
+    "word": {
+      "developmentRef": "codex/windows-layout-qa-20261126",
+      "developmentCommit": "ad17cd35525f96aab7cbb2b651070660a6df1380",
+      "version": "1.4.18",
+      "releaseCommit": "8d3fce3d6b4fc33a8ecd07d59db8ee026c190466",
+      "androidVersion": "1.0.8",
+      "androidSourceCommit": "ab6e364a1b51cf6c568c9682150aef918fd0f57f"
+    },
+    "sheet": {
+      "version": "0.7.50",
+      "unchanged": true,
+      "developmentCommit": "aab43ec743ff52e4ee0f084e87874b22acf82ad6"
+    },
+    "slide": {
+      "version": "1.6.25",
+      "unchanged": true,
+      "developmentCommit": "bd5c5143fe9148cdac075f2ff23baf2a9b5e1f19",
+      "releaseCommit": "580f7c373d42985d1864f3cd11e368a7169d7bd2"
+    },
+    "unchangedAppsProductTreesVerified": true
+  },
+  "windows": {
+    "build": {
+      "product": "Office Studio",
+      "version": "1.0.13",
+      "target": "win-x64",
+      "builtAt": "2026-11-29T11:12:18.979Z",
+      "filename": "Office-Studio-1.0.13-win-x64-Setup.exe",
+      "bytes": 347134090,
+      "sha256": "697911c20eb1410a8f6121af36884eff80b9c95035547922911882f2420cd5a8",
+      "signing": "unsigned",
+      "apps": [
+        {
+          "id": "sheet",
+          "product": "Sheet Studio",
+          "version": "0.7.50",
+          "sourceCommit": "aab43ec743ff52e4ee0f084e87874b22acf82ad6",
+          "input": {
+            "filename": "Sheet-Studio-0.7.50-Windows-x64-Setup.exe",
+            "bytes": 103416050,
+            "sha256": "9fab34ac5b75d2ee2d3b9127669d26319e4a793ccbbb8d6a714233bef1b79648",
+            "url": "https://github.com/beaur8-prog/sheet-studio/releases/download/v0.7.50/Sheet-Studio-0.7.50-Windows-x64-Setup.exe"
+          }
+        },
+        {
+          "id": "slide",
+          "product": "Slide Studio",
+          "version": "1.6.25",
+          "sourceCommit": "580f7c373d42985d1864f3cd11e368a7169d7bd2",
+          "input": {
+            "filename": "Slide-Studio-Setup-x64.exe",
+            "bytes": 110317664,
+            "sha256": "36d770ea834b28c3ed5561d031c9a0523e48e7147ad68da0059da2acf5eaadb7",
+            "url": "https://github.com/beaur8-prog/slide-studio/releases/download/v1.6.25/Slide-Studio-Setup-x64.exe"
+          }
+        },
+        {
+          "id": "word",
+          "product": "Word Studio",
+          "version": "1.4.18",
+          "sourceCommit": "8d3fce3d6b4fc33a8ecd07d59db8ee026c190466",
+          "input": {
+            "filename": "Word-Studio-1.4.18-windows-x64-setup.exe",
+            "bytes": 133260754,
+            "sha256": "d5cac4f421a888ddb932e08208db41ba82844dfdb313ae0d835f2f1ba922dc18",
+            "url": "https://github.com/beaur8-prog/word-studio/releases/download/v1.4.18/Word-Studio-1.4.18-windows-x64-setup.exe"
+          }
+        }
+      ],
+      "checks": {
+        "inputSHA256": true,
+        "nsisCompileWarningsAsErrors": true,
+        "installerArchiveIntegrity": true,
+        "embeddedInstallersSHA256": true,
+        "nativeInstall": true
+      },
+      "sourceCommit": "48a44868d417d004503697dde722d4f0d20cc4ff",
+      "nativeCI": {
+        "runId": 46256371334,
+        "url": "https://github.com/beaur8-prog/office-studio/actions/runs/46256371334",
+        "sourceCommit": "48a44868d417d004503697dde722d4f0d20cc4ff",
+        "passed": true
+      }
+    },
+    "nativeInstaller": {
+      "suiteVersion": "1.0.13",
+      "setupSHA256": "697911c20eb1410a8f6121af36884eff80b9c95035547922911882f2420cd5a8",
+      "passed": true,
+      "freshInstall": true,
+      "reinstall": true,
+      "upgrades": [
+        {
+          "app": "word",
+          "helper": true,
+          "from": "1.4.17",
+          "nativeWindow": true,
+          "to": "1.4.18",
+          "normalClose": true
+        }
+      ],
+      "unchangedApps": [
+        "sheet",
+        "slide"
+      ],
+      "uninstall": true,
+      "userDataPreserved": true
+    },
+    "updaterHandoff": {
+      "platform": "win32",
+      "passed": true,
+      "results": [
+        {
+          "id": "sheet",
+          "mode": "install",
+          "nativeElectronQuit": true,
+          "helperAcknowledgedBeforeQuit": true,
+          "installed": true,
+          "versionVerified": true,
+          "reopened": true
+        },
+        {
+          "id": "slide",
+          "mode": "install",
+          "nativeElectronQuit": true,
+          "helperAcknowledgedBeforeQuit": true,
+          "installed": true,
+          "versionVerified": true,
+          "reopened": true
+        },
+        {
+          "id": "word",
+          "mode": "install",
+          "nativeElectronQuit": true,
+          "helperAcknowledgedBeforeQuit": true,
+          "installed": true,
+          "versionVerified": true,
+          "reopened": true
+        },
+        {
+          "id": "word",
+          "mode": "cancel",
+          "editorKeptOpen": true,
+          "noInstallation": true
+        },
+        {
+          "id": "word",
+          "mode": "blocked",
+          "editorKeptOpen": true,
+          "noInstallation": true
+        },
+        {
+          "id": "word",
+          "mode": "tampered",
+          "editorKeptOpen": true,
+          "noInstallation": true
+        }
+      ]
+    },
+    "component": {
+      "product": "Word Studio",
+      "version": "1.4.18",
+      "filename": "Word-Studio-1.4.18-windows-x64-setup.exe",
+      "bytes": 133260754,
+      "sha256": "d5cac4f421a888ddb932e08208db41ba82844dfdb313ae0d835f2f1ba922dc18",
+      "sourceCommit": "8d3fce3d6b4fc33a8ecd07d59db8ee026c190466",
+      "passed": true,
+      "nativeInstaller": {
+        "version": "1.4.18",
+        "passed": true,
+        "freshSetupRunAfterFinish": true,
+        "freshInstall": true,
+        "shortcuts": true,
+        "installedAppsEntry": true,
+        "registeredDocumentTypes": [
+          "wordstudio",
+          "docx",
+          "hwp",
+          "hwpx",
+          "html",
+          "htm",
+          "txt"
+        ],
+        "openWithAndDefaultApps": true,
+        "existingDefaultsPreserved": true,
+        "installedApplication": true,
+        "hwpReader": true,
+        "hwpEditing": true,
+        "reinstall": true,
+        "nativeSetupWithoutLanguageSelector": true,
+        "handlerUnregistration": true,
+        "uninstall": true,
+        "userDataPreserved": true
+      },
+      "nativeDesktop": [
+        {
+          "passed": true,
+          "packaged": true,
+          "platform": "win32",
+          "tableContextMenu": true,
+          "tableRowResize": true,
+          "layoutFlow": [
+            {
+              "scenario": "columns",
+              "editorPages": 4,
+              "previewPages": 4,
+              "pdfPages": 4,
+              "pdfBytes": 17814
+            },
+            {
+              "scenario": "centered-picture",
+              "editorPages": 1,
+              "previewPages": 1,
+              "pdfPages": 1,
+              "pdfBytes": 12027,
+              "bothSides": {
+                "lines": 8,
+                "overlap": 0
+              }
+            }
+          ],
+          "userWorkflows": {
+            "metadataUndoRedo": true,
+            "commentAnchors": true,
+            "nativeSaveReopen": true,
+            "exportToggle": true,
+            "longDocument": {
+              "paragraphs": 1000,
+              "characters": 187007,
+              "initialPages": 118,
+              "reopenedPages": 118,
+              "docxBytes": 20522,
+              "allParagraphsPreserved": true,
+              "openMs": 427,
+              "editUndoRedoMs": 602,
+              "saveMs": 578,
+              "reopenMs": 1751
+            }
+          },
+          "previewPages": 7,
+          "pdfPages": 7,
+          "pdfBytes": 40633,
+          "recoveryRecords": 3,
+          "failedRecoveryProtected": true,
+          "savedCopyVerified": true,
+          "formatPicker": true,
+          "docxRoundtrip": true,
+          "distinctEditingCopy": true,
+          "rendererSandboxed": true,
+          "rendererErrors": [],
+          "directory": "D:\\a\\word-studio\\word-studio\\.cache\\desktop-smoke-o05pSH"
+        }
+      ],
+      "updaterHandoff": {
+        "platform": "win32",
+        "passed": true,
+        "results": [
+          {
+            "id": "sheet",
+            "mode": "install",
+            "nativeElectronQuit": true,
+            "helperAcknowledgedBeforeQuit": true,
+            "installed": true,
+            "versionVerified": true,
+            "reopened": true
+          },
+          {
+            "id": "slide",
+            "mode": "install",
+            "nativeElectronQuit": true,
+            "helperAcknowledgedBeforeQuit": true,
+            "installed": true,
+            "versionVerified": true,
+            "reopened": true
+          },
+          {
+            "id": "word",
+            "mode": "install",
+            "nativeElectronQuit": true,
+            "helperAcknowledgedBeforeQuit": true,
+            "installed": true,
+            "versionVerified": true,
+            "reopened": true
+          },
+          {
+            "id": "word",
+            "mode": "cancel",
+            "editorKeptOpen": true,
+            "noInstallation": true
+          },
+          {
+            "id": "word",
+            "mode": "blocked",
+            "editorKeptOpen": true,
+            "noInstallation": true
+          },
+          {
+            "id": "word",
+            "mode": "tampered",
+            "editorKeptOpen": true,
+            "noInstallation": true
+          },
+          {
+            "id": "word",
+            "mode": "unregistered",
+            "editorKeptOpen": true,
+            "noInstallation": true
+          }
+        ]
+      },
+      "windowsCI": {
+        "runId": 46254886231,
+        "url": "https://github.com/beaur8-prog/word-studio/actions/runs/46254886231",
+        "passed": true
+      },
+      "unitTests": 201,
+      "updateTests": 34,
+      "latestLayoutRegressionsPassed": true
+    }
+  },
+  "mac": {
+    "build": {
+      "product": "Office Studio",
+      "version": "1.0.8",
+      "target": "mac-arm64",
+      "tag": "mac-v1.0.8",
+      "builtAt": "2026-11-29T11:05:12.400Z",
+      "filename": "Office-Studio-1.0.8-mac-arm64-Setup.pkg",
+      "bytes": 406576669,
+      "sha256": "b82875ce769661b62391b1fe819345f029313f275e22547fe2c950cc4216ab5f",
+      "signing": "installer unsigned; apps ad-hoc signed; not Apple notarized",
+      "apps": [
+        {
+          "id": "sheet",
+          "product": "Sheet Studio",
+          "version": "0.7.50",
+          "bundleId": "local.lattice.sheetstudio",
+          "asset": {
+            "filename": "Sheet-Studio-0.7.50-macOS-arm64.zip",
+            "bytes": 120637729,
+            "sha256": "308c6089cc58439845de899b8257d97bc21d364ce8f04b2a5604877b28769658",
+            "url": "https://github.com/beaur8-prog/sheet-studio/releases/download/v0.7.50/Sheet-Studio-0.7.50-macOS-arm64.zip"
+          },
+          "sourceCommit": "aab43ec743ff52e4ee0f084e87874b22acf82ad6",
+          "asarSHA256": "326d2dff138026111b070d274fc9a4e743a260aba04695f2971bd7d31834a8d0"
+        },
+        {
+          "id": "slide",
+          "product": "Slide Studio",
+          "version": "1.6.25",
+          "bundleId": "local.slidestudio.app",
+          "asset": {
+            "filename": "Slide-Studio-mac-arm64.zip",
+            "bytes": 130641099,
+            "sha256": "8dbcbcc7652c77630b197ab8bb45591f4a4e9a44e3703a10f082ddecfadc48ab",
+            "url": "https://github.com/beaur8-prog/slide-studio/releases/download/v1.6.25/Slide-Studio-mac-arm64.zip"
+          },
+          "sourceCommit": "580f7c373d42985d1864f3cd11e368a7169d7bd2",
+          "asarSHA256": "5cdf0e14e52f60e41364bebff3bb9d34bfe76fd34c13daf152558cf872a118f6"
+        },
+        {
+          "id": "word",
+          "product": "Word Studio",
+          "version": "1.4.18",
+          "bundleId": "local.wordstudio.app",
+          "asset": {
+            "filename": "Word-Studio-1.4.18-mac-arm64.zip",
+            "bytes": 155766251,
+            "sha256": "d321203c789ca8f16afb6c125e388c13841a28d0898f7b6310fa417d0b8cd21d",
+            "url": "https://github.com/beaur8-prog/word-studio/releases/download/v1.4.18/Word-Studio-1.4.18-mac-arm64.zip"
+          },
+          "sourceCommit": "8d3fce3d6b4fc33a8ecd07d59db8ee026c190466",
+          "asarSHA256": "536a577fe28a67c95660813690c3302f3709dc9842fa6d98676cd44f66695aff"
+        }
+      ],
+      "checks": {
+        "inputSHA256": true,
+        "bundleVersions": true,
+        "appleSilicon": true,
+        "originalCodeSignatures": true,
+        "expandedPayloadSHA256": true,
+        "installerChoices": true,
+        "nativeInstall": false,
+        "nativeStartup": true,
+        "packagedRendererMatchesSource": true,
+        "updatePreferences": true
+      },
+      "sourceCommit": "48a44868d417d004503697dde722d4f0d20cc4ff"
+    },
+    "nativeApps": {
+      "target": "mac-arm64",
+      "suiteVersion": "1.0.8",
+      "setupSHA256": "b82875ce769661b62391b1fe819345f029313f275e22547fe2c950cc4216ab5f",
+      "passed": true,
+      "nativeInstall": false,
+      "apps": [
+        {
+          "id": "sheet",
+          "version": "0.7.50",
+          "minimumMacOS": "12.0",
+          "architecture": "arm64",
+          "sourceCommit": "aab43ec743ff52e4ee0f084e87874b22acf82ad6",
+          "nativeStartup": true,
+          "packaged": true,
+          "profileIsolated": true,
+          "updateMenu": true,
+          "disableUpdatesPersists": true,
+          "rendererFiles": 10,
+          "electronFiles": 12,
+          "rendererMatchesSource": true,
+          "electronMatchesSource": true,
+          "updaterSHA256": "0a4c2bf8a76eedda7e4a7e803e8efd611a95976de4c2c8887bab9159521205cf",
+          "normalClose": true,
+          "profileSentinelPreserved": true
+        },
+        {
+          "id": "slide",
+          "version": "1.6.25",
+          "minimumMacOS": "12.0",
+          "architecture": "arm64",
+          "sourceCommit": "580f7c373d42985d1864f3cd11e368a7169d7bd2",
+          "nativeStartup": true,
+          "packaged": true,
+          "profileIsolated": true,
+          "updateMenu": true,
+          "disableUpdatesPersists": true,
+          "rendererFiles": 48,
+          "electronFiles": 15,
+          "rendererMatchesSource": true,
+          "electronMatchesSource": true,
+          "updaterSHA256": "b8f1eecbbd3a21bb65adcfbb2415139bd1e3ed8077bb162412b7a08112666593",
+          "normalClose": true,
+          "profileSentinelPreserved": true
+        },
+        {
+          "id": "word",
+          "version": "1.4.18",
+          "minimumMacOS": "12.0",
+          "architecture": "arm64",
+          "sourceCommit": "8d3fce3d6b4fc33a8ecd07d59db8ee026c190466",
+          "nativeStartup": true,
+          "packaged": true,
+          "profileIsolated": true,
+          "updateMenu": true,
+          "disableUpdatesPersists": true,
+          "rendererFiles": 1009,
+          "electronFiles": 32,
+          "rendererMatchesSource": true,
+          "electronMatchesSource": true,
+          "updaterSHA256": "c7b6a15f5713468cf07d16c9a28be6f346e7ba94b4239830451317aaf0b2ce91",
+          "normalClose": true,
+          "profileSentinelPreserved": true
+        }
+      ],
+      "nativeStartup": true,
+      "additionalAppScenarios": [
+        {
+          "app": "word",
+          "scenario": "editor-files",
+          "exitCode": 0,
+          "passed": true,
+          "seconds": 13.64,
+          "log": "/private/tmp/office-studio-release-20261129-02g1ebdq/logs/native-word-editor-files.log"
+        },
+        {
+          "app": "word",
+          "scenario": "hwp-reader",
+          "exitCode": 0,
+          "passed": true,
+          "seconds": 5.15,
+          "log": "/private/tmp/office-studio-release-20261129-02g1ebdq/logs/native-word-hwp-reader.log"
+        },
+        {
+          "app": "word",
+          "scenario": "hwp-editing",
+          "exitCode": 0,
+          "passed": true,
+          "seconds": 4.24,
+          "log": "/private/tmp/office-studio-release-20261129-02g1ebdq/logs/native-word-hwp-editing.log"
+        },
+        {
+          "app": "sheet",
+          "scenario": "editor-files",
+          "exitCode": 0,
+          "passed": true,
+          "seconds": 4.17,
+          "log": "/private/tmp/office-studio-release-20261129-02g1ebdq/logs/native-sheet-editor-files.log"
+        },
+        {
+          "app": "slide",
+          "scenario": "save-preservation",
+          "exitCode": 0,
+          "passed": true,
+          "seconds": 4.91,
+          "log": "/private/tmp/office-studio-release-20261129-02g1ebdq/logs/native-slide-save-preservation.log"
+        }
+      ]
+    },
+    "systemInstallTested": false
+  },
+  "android": {
+    "version": "1.0.16",
+    "downloadPage": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a",
+    "distribution": "local-only",
+    "changedApps": [
+      "word"
+    ],
+    "retainedApps": [
+      "sheet",
+      "slide"
+    ],
+    "apps": [
+      {
+        "id": "sheet",
+        "name": "Sheet Studio",
+        "version": "1.0.7",
+        "versionCode": 8,
+        "applicationId": "io.officestudio.sheet",
+        "filename": "Sheet-Studio-1.0.7-Android.apk",
+        "bytes": 6193020,
+        "sha256": "fa670ceecc07d0788986c41eef2b10e350a33d01d69c1591ab0bb27183d633c9",
+        "certificateSHA256": "c166b002177773ea993d118545bec3ecdfd2a3f2f286cb7ac850ca646a7a9d3b",
+        "minSdk": 29,
+        "targetSdk": 36,
+        "universalBytecodeAPK": true,
+        "debuggable": false,
+        "sourceCommit": "206c5bc6206677e0beec264fb6a4b33e6999aa14",
+        "offlineAssetsVerified": true,
+        "launcherDensities": 5,
+        "adaptiveIcon": true,
+        "roundIcon": true,
+        "monochromeIcon": true,
+        "downloadURL": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/f402c5332b97ce85057eeba82e180b9d",
+        "rebuilt": false,
+        "upstreamCommit": "aab43ec743ff52e4ee0f084e87874b22acf82ad6"
+      },
+      {
+        "id": "slide",
+        "name": "Slide Studio",
+        "version": "1.0.8",
+        "versionCode": 9,
+        "applicationId": "io.officestudio.slide",
+        "filename": "Slide-Studio-1.0.8-Android.apk",
+        "bytes": 13529067,
+        "sha256": "5cdde04ca9a7261d8c4c2b82b8490b7a72da9595d26e0e0c3dffd2fe59742df5",
+        "certificateSHA256": "c166b002177773ea993d118545bec3ecdfd2a3f2f286cb7ac850ca646a7a9d3b",
+        "minSdk": 29,
+        "targetSdk": 36,
+        "universalBytecodeAPK": true,
+        "debuggable": false,
+        "sourceCommit": "367055a6446ee18af14d2bfe437592fcbf201c3e",
+        "offlineAssetsVerified": true,
+        "launcherDensities": 5,
+        "adaptiveIcon": true,
+        "roundIcon": true,
+        "monochromeIcon": true,
+        "upstreamCommit": "bd5c5143fe9148cdac075f2ff23baf2a9b5e1f19",
+        "downloadURL": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/c0b97697d671c5d9108f3f9e2d6823ed",
+        "rebuilt": false
+      },
+      {
+        "id": "word",
+        "name": "Word Studio",
+        "version": "1.0.8",
+        "versionCode": 9,
+        "applicationId": "io.officestudio.word",
+        "filename": "Word-Studio-1.0.8-Android.apk",
+        "bytes": 38425093,
+        "sha256": "4aa28ed28cff7a11e4c0b2866b1ad5aca95e9111c5661bb39209156c12291c90",
+        "certificateSHA256": "c166b002177773ea993d118545bec3ecdfd2a3f2f286cb7ac850ca646a7a9d3b",
+        "minSdk": 29,
+        "targetSdk": 36,
+        "universalBytecodeAPK": true,
+        "debuggable": false,
+        "sourceCommit": "ab6e364a1b51cf6c568c9682150aef918fd0f57f",
+        "offlineAssetsVerified": true,
+        "launcherDensities": 5,
+        "adaptiveIcon": true,
+        "roundIcon": true,
+        "monochromeIcon": true,
+        "downloadURL": "https://threatened-sub-counsel-switched.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a/download/5a9f9deeb76d02045b4590d61f2a10e3",
+        "rebuilt": true,
+        "upstreamCommit": "ad17cd35525f96aab7cbb2b651070660a6df1380"
+      }
+    ],
+    "buildSourceCommit": "166e7cb1dc09b47461a68348af8145b93cda85c8",
+    "publicationCommit": "377f5ae34eaf8e02a215c72c316937b4628e9150",
+    "basicVerificationPassed": true,
+    "publicAPKsVerified": 3,
+    "publicIconsVerified": 3,
+    "publicMetadataVerified": 4,
+    "nativeAndroidDeviceTested": false,
+    "combinedZIP": false,
+    "shareTokenPreserved": true,
+    "shareURLPreserved": false,
+    "previousShareURL": "https://sentence-durable-databases-toys.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a",
+    "privateVisitorHistoryPreserved": true,
+    "temporaryCleanupPending": true
+  },
+  "shareConnectionRestored": true,
+  "shareTokenPreserved": true,
+  "shareURLPreserved": false,
+  "oldTemporaryHostNoLongerResolves": true,
+  "privateVisitorHistoryPreserved": true,
+  "copyLinkReaderRestored": true,
+  "publicBinaryBeforeValidation": false
+}
