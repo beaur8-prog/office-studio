@@ -117,7 +117,7 @@ Get-FileHash .\Office-Studio-1.0.14-win-x64-Setup.exe -Algorithm SHA256
 
 세 앱 설치 파일과 통합 설치 파일의 SHA-256을 확인했습니다. 격리된 Windows 환경에서 **통합 설치·재설치·앱별 제거·문서 및 사용자 데이터 보존**을 검사했습니다. 변경된 **Word의 이전 공개 버전에서 새 버전으로 업데이트·정상 재실행**과 설치 도우미의 시작 확인·취소·실패 처리를 검증했습니다. Sheet·Slide는 현재 검증된 버전과 파일을 그대로 유지합니다.
 
-[Windows 배포 검증 기록](https://github.com/beaur8-prog/office-studio/actions/workflows/windows-install.yml)
+[Windows 배포 검증 기록](https://github.com/beaur8-prog/office-studio/actions/runs/46792280375)
 
 ## 공유 페이지 이용 안내
 
