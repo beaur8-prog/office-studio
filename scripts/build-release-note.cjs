@@ -31,7 +31,7 @@ async function main(){
 
 Windows에서 표, 발표 자료, 문서를 만드는 세 가지 독립 앱을 한 번에 설치합니다. 일상적인 오피스 작업을 위한 대안으로, **Sheet Studio·Slide Studio·Word Studio**를 함께 제공합니다. 설치 후에는 시작 메뉴에서 필요한 앱을 각각 실행합니다.
 
-이번 배포에서는 **Word ${word.version}**에 최신 완료 커밋의 HWP·DOCX 가져오기·저장, 표·열·페이지 배치와 문서 보존 개선을 반영했습니다. **Sheet ${sheet.version}**와 **Slide ${slide.version}**는 기존 검증 파일을 그대로 포함합니다. 복잡한 문서는 변환·저장 후 원본과 비교해 확인하세요.
+이번 배포에서는 **Word ${word.version}**에 HWP를 편집 가능한 DOCX로 변환할 때 중첩 표 들여쓰기, 페이지에 걸친 표의 문단 간격, 두 단 문서의 줄바꿈을 개선했습니다. **Sheet ${sheet.version}**와 **Slide ${slide.version}**는 기존 검증 파일을 그대로 포함합니다. 복잡한 문서는 변환·저장 후 원본과 비교해 확인하세요.
 
 ## 1. Windows 통합 다운로드
 
