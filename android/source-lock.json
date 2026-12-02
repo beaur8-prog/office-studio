@@ -14,10 +14,10 @@
     "slide": {
       "repository": "beaur8-prog/slide-studio",
       "ref": "codex/android-object-menu-20261108",
-      "sourceCommit": "8235d7ceb7818438253ac4f467eae5eb6b0296bb",
+      "sourceCommit": "7adad24114fb5f0422df386fc4dfc1e5a3adf213",
       "version": "1.0.6",
       "versionCode": 7,
-      "upstreamCommit": "d3e566af6f4429fde975019ea363a6af7217aacf"
+      "upstreamCommit": "584c2f8956b1d70f56f205f3d4ccbcf6c69c3322"
     },
     "word": {
       "repository": "beaur8-prog/word-studio",
@@ -47,7 +47,7 @@
   "nativeWordHostUpstreamCommit": "9bae920e13a49fff7ed7c3b6b54fdad5e7de678c",
   "nativeSheetHostUpstreamCommit": "225cefbdc04a81bcc79639b2e106af05c39892b8",
   "development": {
-    "status": "object-menu, presentation-controls and printing changes validated; not publicly released",
+    "status": "Slide development includes verified Android UI, printing, and deferred PPTX MP4 playback changes",
     "baselineAppVersion": "1.0.6",
     "baselineHostCommit": "0b0e61a641b669ddbe8115aad0291d45eddc1dcd",
     "nativeVerificationCommit": "5b3dcb2de684492a46c445f0944f4f53ccf25024",
@@ -126,6 +126,15 @@
         "nativeDebugBuildPassed": true
       },
       "publicReleaseUpdated": false
+    },
+    "deferredMp4": {
+      "nativeImportCommit": "248c58f4517e3e8b6aa2a23e0bd3a65e0e353a36",
+      "archiveExpandedLimitMiB": 200,
+      "embeddedMp4LimitMiB": 192,
+      "deferredAboveMiB": 20,
+      "presentationPlaybackVerifiedMiB": 192,
+      "androidDebugBuildPassed": true,
+      "androidDeviceTested": false
     }
   }
 }
