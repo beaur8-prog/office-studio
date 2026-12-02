@@ -226,13 +226,54 @@ public class MainActivity extends Activity {
             new Handler(Looper.getMainLooper()).postDelayed(()->{if(!destroyed&&pending==p){pending=null;success(p.id,p.reply,obj("cancelled",true));}},2000);
         }
     }
-    JSONObject importUri(Uri uri)throws Exception {
-        if(!"content".equals(uri.getScheme()))throw new IOException("Android 파일 선택기에서 파일을 선택해 주세요");if(imports.size()>3)throw new IOException("읽기 대기 파일이 너무 많습니다");String name="문서",type=mime(getContentResolver().getType(uri));
-        try(Cursor c=getContentResolver().query(uri,new String[]{OpenableColumns.DISPLAY_NAME,OpenableColumns.SIZE},null,null,null)){if(c!=null&&c.moveToFirst()){name=c.getString(0);if(!c.isNull(1)&&c.getLong(1)>LIMIT)throw new IOException("Android 파일은 128 MiB 이하여야 합니다");}}
-        File dir=new File(getCacheDir(),"imports");dir.mkdirs();File temp=File.createTempFile("open-",".bin",dir);long length=0;
-        try(InputStream in=getContentResolver().openInputStream(uri);OutputStream out=new FileOutputStream(temp)){if(in==null)throw new IOException("파일을 열지 못했습니다");byte[] bytes=new byte[65536];int n;while((n=in.read(bytes))!=-1){length+=n;if(length>LIMIT)throw new IOException("Android 파일은 128 MiB 이하여야 합니다");out.write(bytes,0,n);}}
-        catch(Exception e){temp.delete();throw e;}
-        String token=UUID.randomUUID().toString();ImportFile f=new ImportFile();f.file=temp;f.size=length;f.name=cleanName(name);f.mime=type;imports.put(token,f);return obj("token",token,"name",f.name,"mime",type,"bytes",length,"requestId",UUID.randomUUID().toString());
+    JSONObject importUri(Uri uri) throws Exception {
+        if (!"content".equals(uri.getScheme()))
+            throw new IOException("Android 파일 선택기에서 파일을 선택해 주세요");
+        if (imports.size() > 3) throw new IOException("읽기 대기 파일이 너무 많습니다");
+
+        String name = "문서";
+        String type = mime(getContentResolver().getType(uri));
+        long reportedSize = -1;
+        try (Cursor cursor = getContentResolver().query(uri,
+                new String[]{OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE}, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                if (!cursor.isNull(0)) name = cursor.getString(0);
+                if (!cursor.isNull(1)) reportedSize = cursor.getLong(1);
+            }
+        }
+        name = cleanName(name);
+        boolean slidePptx = BuildConfig.STUDIO.equals("slide") && name.toLowerCase(Locale.ROOT).endsWith(".pptx");
+        long limit = slidePptx ? 256L * 1024 * 1024 : LIMIT;
+        String limitMessage = "Android 파일은 " + (limit / (1024 * 1024)) + " MiB 이하여야 합니다";
+        if (reportedSize > limit) throw new IOException(limitMessage);
+
+        File dir = new File(getCacheDir(), "imports");
+        dir.mkdirs();
+        File temp = File.createTempFile("open-", ".bin", dir);
+        long length = 0;
+        try (InputStream in = getContentResolver().openInputStream(uri);
+             OutputStream out = new FileOutputStream(temp)) {
+            if (in == null) throw new IOException("파일을 열지 못했습니다");
+            byte[] bytes = new byte[65536];
+            int n;
+            while ((n = in.read(bytes)) != -1) {
+                length += n;
+                if (length > limit) throw new IOException(limitMessage);
+                out.write(bytes, 0, n);
+            }
+        } catch (Exception e) {
+            temp.delete();
+            throw e;
+        }
+        String token = UUID.randomUUID().toString();
+        ImportFile file = new ImportFile();
+        file.file = temp;
+        file.size = length;
+        file.name = name;
+        file.mime = type;
+        imports.put(token, file);
+        return obj("token", token, "name", name, "mime", type, "bytes", length,
+            "requestId", UUID.randomUUID().toString());
     }
     static String cleanName(String value){String n=value.replaceAll("[\\\\/\\x00-\\x1f]","_").trim();if(n.isEmpty()||n.equals(".")||n.equals(".."))n="문서";if(n.length()>180)n=n.substring(n.length()-180);return n;}
     static String mime(String value){return value!=null&&value.matches("[a-zA-Z0-9.+_-]+/[a-zA-Z0-9.+_-]+")?value:"application/octet-stream";}

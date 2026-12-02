@@ -7,9 +7,12 @@
  const encode=bytes=>btoa(String.fromCharCode(...bytes));
  async function readFile(meta){
   if(!meta||meta.cancelled)return null;
-  if(!Number.isSafeInteger(meta.bytes)||meta.bytes<0||meta.bytes>limit)throw new Error('Android 파일은 128 MiB 이하여야 합니다');
-  const bytes=new Uint8Array(meta.bytes);
-  try{let offset=0;while(offset<bytes.length){const reply=await request('read',{token:meta.token,offset}),text=atob(reply.chunk);if(reply.offset!==offset||!text.length||offset+text.length>bytes.length)throw new Error('파일 내용을 끝까지 읽지 못했습니다');for(let i=0;i<text.length;i++)bytes[offset+i]=text.charCodeAt(i);offset+=text.length;}return {name:meta.name,mime:meta.mime,type:meta.mime,data:bytes,requestId:meta.requestId};}
+  const slidePptx=window.__studioHostConfig?.studio==='slide'&&/\.pptx$/i.test(meta.name);
+  const readLimit=slidePptx?256*1024*1024:limit;
+  try{
+   if(!Number.isSafeInteger(meta.bytes)||meta.bytes<0||meta.bytes>readLimit)throw new Error('Android 파일은 '+readLimit/(1024*1024)+' MiB 이하여야 합니다');
+   const bytes=new Uint8Array(meta.bytes);
+   let offset=0;while(offset<bytes.length){const reply=await request('read',{token:meta.token,offset}),text=atob(reply.chunk);if(reply.offset!==offset||!text.length||offset+text.length>bytes.length)throw new Error('파일 내용을 끝까지 읽지 못했습니다');for(let i=0;i<text.length;i++)bytes[offset+i]=text.charCodeAt(i);offset+=text.length;}return {name:meta.name,mime:meta.mime,type:meta.mime,data:bytes,requestId:meta.requestId};}
   finally{await request('release',{token:meta.token}).catch(()=>{});}
  }
  async function output(file,method,params={}){
