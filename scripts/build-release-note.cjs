@@ -31,7 +31,7 @@ async function main(){
 
 Windows에서 표, 발표 자료, 문서를 만드는 세 가지 독립 앱을 한 번에 설치합니다. 일상적인 오피스 작업을 위한 대안으로, **Sheet Studio·Slide Studio·Word Studio**를 함께 제공합니다. 설치 후에는 시작 메뉴에서 필요한 앱을 각각 실행합니다.
 
-이번 배포에서는 **Slide ${slide.version}**가 PPTX에 삽입된 큰 MP4를 재생 시점에 불러오도록 개선했습니다. 이 방식으로 재생하는 동영상은 PPTX를 다시 저장하면 포스터 이미지만 남으므로 원본 PPTX를 보관하세요. **Sheet ${sheet.version}**와 **Word ${word.version}**는 기존 제품 코드를 사용해 Windows 설치 파일을 새로 빌드했습니다.
+**Slide Studio ${slide.version}**에서는 PPTX에 삽입된 큰 MP4를 재생 시점에 불러오도록 개선했습니다. 이 방식으로 재생하는 동영상은 PPTX를 다시 저장하면 포스터 이미지만 남으므로 원본 PPTX를 보관하세요. **Sheet Studio ${sheet.version}** 및 **Word Studio ${word.version}**의 기존 제품 코드로 Windows 설치 파일을 새로 빌드했습니다.
 
 ## 1. Windows 통합 다운로드
 

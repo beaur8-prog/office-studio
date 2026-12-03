@@ -20,7 +20,7 @@
 
 Windows에서 표, 발표 자료, 문서를 만드는 세 가지 독립 앱을 한 번에 설치합니다. 일상적인 오피스 작업을 위한 대안으로, **Sheet Studio·Slide Studio·Word Studio**를 함께 제공합니다. 설치 후에는 시작 메뉴에서 필요한 앱을 각각 실행합니다.
 
-이번 배포에서는 **Slide 1.6.26**가 PPTX에 삽입된 큰 MP4를 재생 시점에 불러오도록 개선했습니다. 이 방식으로 재생하는 동영상은 PPTX를 다시 저장하면 포스터 이미지만 남으므로 원본 PPTX를 보관하세요. **Sheet 0.7.51**와 **Word 1.4.20**는 기존 제품 코드를 사용해 Windows 설치 파일을 새로 빌드했습니다.
+**Slide Studio 1.6.26**에서는 PPTX에 삽입된 큰 MP4를 재생 시점에 불러오도록 개선했습니다. 이 방식으로 재생하는 동영상은 PPTX를 다시 저장하면 포스터 이미지만 남으므로 원본 PPTX를 보관하세요. **Sheet Studio 0.7.51** 및 **Word Studio 1.4.20**의 기존 제품 코드로 Windows 설치 파일을 새로 빌드했습니다.
 
 ## 1. Windows 통합 다운로드
 
@@ -117,7 +117,7 @@ Get-FileHash .\Office-Studio-1.0.15-win-x64-Setup.exe -Algorithm SHA256
 
 세 앱 설치 파일과 통합 설치 파일의 SHA-256을 확인했습니다. 격리된 Windows 환경에서 **통합 설치·재설치·앱별 제거·사용자 데이터 보존**을 검사했습니다. 세 앱 모두 **직전 공개 버전에서 업데이트한 뒤 정상 재실행**되는지 확인했습니다.
 
-[Windows 배포 검증 기록](https://github.com/beaur8-prog/office-studio/actions/workflows/windows-install.yml)
+[Windows 배포 검증 기록](https://github.com/beaur8-prog/office-studio/actions/runs/47011078192)
 
 ## 공유 페이지 이용 안내
 
