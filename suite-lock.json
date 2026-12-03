@@ -1,52 +1,52 @@
 {
   "schema": 1,
   "product": "Office Studio",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "apps": [
     {
       "id": "sheet",
       "product": "Sheet Studio",
-      "version": "0.7.50",
+      "version": "0.7.51",
       "bundleId": "local.lattice.sheetstudio",
       "assets": {
         "win-x64": {
-          "filename": "Sheet-Studio-0.7.50-Windows-x64-Setup.exe",
-          "bytes": 103416050,
-          "sha256": "9fab34ac5b75d2ee2d3b9127669d26319e4a793ccbbb8d6a714233bef1b79648",
-          "url": "https://github.com/beaur8-prog/sheet-studio/releases/download/v0.7.50/Sheet-Studio-0.7.50-Windows-x64-Setup.exe"
+          "filename": "Sheet-Studio-0.7.51-Windows-x64-Setup.exe",
+          "bytes": 103416232,
+          "sha256": "50e9c88cb070b7c1c97fa38e0f43381eb940ed8848ecbfe1cfc368b65d98a56d",
+          "url": "https://github.com/beaur8-prog/sheet-studio/releases/download/v0.7.51/Sheet-Studio-0.7.51-Windows-x64-Setup.exe"
         }
       },
-      "sourceCommit": "aab43ec743ff52e4ee0f084e87874b22acf82ad6"
+      "sourceCommit": "f2ffba94e339213d56cc546314d4fd3f67731e1a"
     },
     {
       "id": "slide",
       "product": "Slide Studio",
-      "version": "1.6.25",
+      "version": "1.6.26",
       "bundleId": "local.slidestudio.app",
       "assets": {
         "win-x64": {
           "filename": "Slide-Studio-Setup-x64.exe",
-          "bytes": 110317664,
-          "sha256": "36d770ea834b28c3ed5561d031c9a0523e48e7147ad68da0059da2acf5eaadb7",
-          "url": "https://github.com/beaur8-prog/slide-studio/releases/download/v1.6.25/Slide-Studio-Setup-x64.exe"
+          "bytes": 110321219,
+          "sha256": "7ad4dbc512674c46c89fb04cd9488107822d2a8562d8386d19b3d3531e0996da",
+          "url": "https://github.com/beaur8-prog/slide-studio/releases/download/v1.6.26/Slide-Studio-Setup-x64.exe"
         }
       },
-      "sourceCommit": "580f7c373d42985d1864f3cd11e368a7169d7bd2"
+      "sourceCommit": "0bafb6a2fe801d38de5dc052c29cb5b2344986a5"
     },
     {
       "id": "word",
       "product": "Word Studio",
-      "version": "1.4.19",
+      "version": "1.4.20",
       "bundleId": "local.wordstudio.app",
       "assets": {
         "win-x64": {
-          "filename": "Word-Studio-1.4.19-windows-x64-setup.exe",
-          "bytes": 133302495,
-          "sha256": "ca7eb1a2be6587c6bf14fb0ab5fa203d05d4ef2b5cf53a4ec03b3dcb6033833a",
-          "url": "https://github.com/beaur8-prog/word-studio/releases/download/v1.4.19/Word-Studio-1.4.19-windows-x64-setup.exe"
+          "filename": "Word-Studio-1.4.20-windows-x64-setup.exe",
+          "bytes": 133302219,
+          "sha256": "562b630529fd37b86d73de6e4c058683c84902c62eca317f0f2028415db90885",
+          "url": "https://github.com/beaur8-prog/word-studio/releases/download/v1.4.20/Word-Studio-1.4.20-windows-x64-setup.exe"
         }
       },
-      "sourceCommit": "755b43ca3a72d9f95731da074fef80a05501ead3"
+      "sourceCommit": "0db180e4b26da901ca22b84003e4b9c019b41624"
     }
   ],
   "target": "win-x64"

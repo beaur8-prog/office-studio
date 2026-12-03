@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "Office Studio",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "apps": [
     {
       "id": "sheet",
@@ -36,17 +36,17 @@
     {
       "id": "word",
       "product": "Word Studio",
-      "version": "1.4.18",
+      "version": "1.4.19",
       "bundleId": "local.wordstudio.app",
       "assets": {
         "win-x64": {
-          "filename": "Word-Studio-1.4.18-windows-x64-setup.exe",
-          "bytes": 133260754,
-          "sha256": "d5cac4f421a888ddb932e08208db41ba82844dfdb313ae0d835f2f1ba922dc18",
-          "url": "https://github.com/beaur8-prog/word-studio/releases/download/v1.4.18/Word-Studio-1.4.18-windows-x64-setup.exe"
+          "filename": "Word-Studio-1.4.19-windows-x64-setup.exe",
+          "bytes": 133302495,
+          "sha256": "ca7eb1a2be6587c6bf14fb0ab5fa203d05d4ef2b5cf53a4ec03b3dcb6033833a",
+          "url": "https://github.com/beaur8-prog/word-studio/releases/download/v1.4.19/Word-Studio-1.4.19-windows-x64-setup.exe"
         }
       },
-      "sourceCommit": "8d3fce3d6b4fc33a8ecd07d59db8ee026c190466"
+      "sourceCommit": "755b43ca3a72d9f95731da074fef80a05501ead3"
     }
   ],
   "target": "win-x64"

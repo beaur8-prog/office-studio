@@ -8,7 +8,7 @@ async function main(){
   const build=JSON.parse(await fs.readFile(path.join(root,'release',lock.version,'BUILD-win-x64.json'),'utf8'));
   const base=`https://github.com/beaur8-prog/office-studio/releases/download/v${lock.version}`;
   const date=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric'}).format(new Date());
-  const rows=lock.apps.map(app=>`| ${app.product} | ${app.version} | ${ {sheet:'표·수식·차트·XLSX/CSV',slide:'슬라이드 편집·발표·PPTX',word:'문서 작성·DOCX·PDF·HWP/HWPX'}[app.id]} |`).join('\n');
+  const rows=lock.apps.map(app=>`| ${app.product} | ${app.version} | ${ {sheet:'표·수식·차트·XLSX/CSV',slide:'슬라이드 편집·발표·PPTX',word:'문서 작성·DOCX·PDF·HWP/HWPX'}[app.id]} | [설치 파일](${app.assets['win-x64'].url}) |`).join('\n');
   const body=`> **자동 업데이트 안내**
 >
 > 설치된 앱의 **도움말 → 업데이트 확인…** 또는 새 버전 알림에서 업데이트를 진행할 수 있습니다. 파일이 준비되면 **‘종료하고 업데이트’**를 선택하고 문서를 저장한 뒤 설치 화면의 안내를 따르세요.
@@ -31,7 +31,7 @@ async function main(){
 
 Windows에서 표, 발표 자료, 문서를 만드는 세 가지 독립 앱을 한 번에 설치합니다. 일상적인 오피스 작업을 위한 대안으로, **Sheet Studio·Slide Studio·Word Studio**를 함께 제공합니다. 설치 후에는 시작 메뉴에서 필요한 앱을 각각 실행합니다.
 
-이번 배포에서는 **Word ${word.version}**에 HWP를 편집 가능한 DOCX로 변환할 때 중첩 표 들여쓰기, 페이지에 걸친 표의 문단 간격, 두 단 문서의 줄바꿈을 개선했습니다. **Sheet ${sheet.version}**와 **Slide ${slide.version}**는 기존 검증 파일을 그대로 포함합니다. 복잡한 문서는 변환·저장 후 원본과 비교해 확인하세요.
+이번 배포에서는 **Slide ${slide.version}**가 PPTX에 삽입된 큰 MP4를 재생 시점에 불러오도록 개선했습니다. 이 방식으로 재생하는 동영상은 PPTX를 다시 저장하면 포스터 이미지만 남으므로 원본 PPTX를 보관하세요. **Sheet ${sheet.version}**와 **Word ${word.version}**는 기존 제품 코드를 사용해 Windows 설치 파일을 새로 빌드했습니다.
 
 ## 1. Windows 통합 다운로드
 
@@ -43,8 +43,8 @@ Windows에서 표, 발표 자료, 문서를 만드는 세 가지 독립 앱을 �
 
 한 파일에 세 앱의 실행 환경이 포함되어 있습니다. 설치와 기본 편집에는 Microsoft Office·Node.js·인터넷 연결이 필요하지 않습니다. 자동 업데이트 확인과 다운로드에는 인터넷 연결이 필요합니다. Windows 32비트와 Windows ARM 전용 설치 파일은 이번 통합 배포에 포함하지 않습니다.
 
-| 포함 앱 | 버전 | 주로 하는 일 |
-| --- | --- | --- |
+| 포함 앱 | 버전 | 주로 하는 일 | 개별 다운로드 |
+| --- | --- | --- | --- |
 ${rows}
 
 [SHA-256 확인 파일](${base}/${build.filename}.sha256) · [배포 구성·검증 기록](${base}/BUILD-win-x64.json) · [GitHub 릴리스](https://github.com/beaur8-prog/office-studio/releases/tag/v${lock.version})
@@ -124,7 +124,7 @@ ${build.sha256}
 
 ## 8. 이번 배포의 확인 결과
 
-세 앱 설치 파일과 통합 설치 파일의 SHA-256을 확인했습니다. 격리된 Windows 환경에서 **통합 설치·재설치·앱별 제거·문서 및 사용자 데이터 보존**을 검사했습니다. 변경된 **Word의 이전 공개 버전에서 새 버전으로 업데이트·정상 재실행**과 설치 도우미의 시작 확인·취소·실패 처리를 검증했습니다. Sheet·Slide는 현재 검증된 버전과 파일을 그대로 유지합니다.
+세 앱 설치 파일과 통합 설치 파일의 SHA-256을 확인했습니다. 격리된 Windows 환경에서 **통합 설치·재설치·앱별 제거·사용자 데이터 보존**을 검사했습니다. 세 앱 모두 **직전 공개 버전에서 업데이트한 뒤 정상 재실행**되는지 확인했습니다.
 
 [Windows 배포 검증 기록](${build.nativeCI?.url || 'https://github.com/beaur8-prog/office-studio/actions/workflows/windows-install.yml'})
 
