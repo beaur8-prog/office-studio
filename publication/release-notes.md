@@ -1,9 +1,9 @@
-Office Studio 1.0.15 Windows x64
+Office Studio 1.0.16 Windows x64
 
-- Sheet Studio 0.7.51
-- Slide Studio 1.6.26
-- Word Studio 1.4.20
+- Sheet Studio 0.7.52 — 통합 문서별 독립 창, 입력과 표시, 파일 호환성 개선
+- Slide Studio 1.6.27 — 프레젠테이션별 독립 창, 저장 보호, 슬라이드 간 붙여넣기와 차트 편집 개선
+- Word Studio 1.4.21 — 문서별 독립 창, 창별 저장과 복구, HWP 레이아웃과 찾기·바꾸기 개선
 
-Slide Studio가 PPTX에 삽입된 큰 MP4를 재생할 때 불러오도록 개선했습니다. 이 방식으로 재생하는 동영상은 PPTX를 다시 저장하면 포스터 이미지만 남으므로 원본 PPTX를 보관하세요. Sheet와 Word는 기존 제품 코드에 새 Windows 설치 파일을 만들었습니다. 기존 사용자는 각 앱의 도움말에서 업데이트를 확인할 수 있습니다.
+설치된 앱은 도움말의 ‘업데이트 확인…’에서 앱별로 업데이트할 수 있습니다. 새로 설치하려면 첨부된 Windows 통합 설치 파일을 실행하세요.
 
-[Windows 설치·업데이트 검증](https://github.com/beaur8-prog/office-studio/actions/runs/47011078192)
+[Windows 다운로드 및 설치 안내](https://threatened-sub-counsel-switched.trycloudflare.com/s/b448bde7b88792d8776c7f6a908e88891c473d4b5f6cace2)

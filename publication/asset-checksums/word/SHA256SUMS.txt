@@ -1,4 +1,1 @@
-dedfae4fe4b1748aff0d5512b55b07e88a426ae35cb3dd52a711065a5eeeee94  BUILD-win-setup-x64.json
-10b61cd47bae13d45a79df78968d620b640b2294e77947286cad46f9a9d1e622  BUILD-win-x64.json
-dedfae4fe4b1748aff0d5512b55b07e88a426ae35cb3dd52a711065a5eeeee94  WINDOWS-VERIFICATION.json
-dbd22346cccf5b74813fc56184f5501c24561105dd9015d62ca73afd6dfec01e  Word-Studio-1.4.17-windows-x64-setup.exe
+c33594f9c90df54b4028f65fbb049bee0298f48ef329cecc719f58141ca83f80  Word-Studio-1.4.21-windows-x64-setup.exe

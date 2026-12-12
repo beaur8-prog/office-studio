@@ -1,1 +1,1 @@
-9fab34ac5b75d2ee2d3b9127669d26319e4a793ccbbb8d6a714233bef1b79648  Sheet-Studio-0.7.50-Windows-x64-Setup.exe
+009834af88499f93a1eae5775959a9b2b38b9ce9f180144aef5d9bac3f123f88  Sheet-Studio-0.7.52-Windows-x64-Setup.exe

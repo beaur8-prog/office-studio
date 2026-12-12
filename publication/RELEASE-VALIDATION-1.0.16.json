@@ -1,0 +1,116 @@
+{
+  "completedAt": "2026-12-12T16:48:31.903551+00:00",
+  "platform": "Windows x64",
+  "sourceBranch": "main",
+  "suite": {
+    "product": "Office Studio",
+    "version": "1.0.16",
+    "title": "오피스 스튜디오 다운로드",
+    "url": "https://threatened-sub-counsel-switched.trycloudflare.com/s/b448bde7b88792d8776c7f6a908e88891c473d4b5f6cace2",
+    "source": "앱/오피스 스튜디오 다운로드.md",
+    "contentSHA256": "b0c04f333ebe234fe6e2dbb0364d1406993279d87176b8919eac8d2a5e99b1ce",
+    "platform": "Windows x64",
+    "installer": "Office-Studio-1.0.16-win-x64-Setup.exe",
+    "installerSHA256": "0fbe4e63b88b5a9f33e0be3f400edd117ed883be4f865e81e3d5e1224e63549e",
+    "downloadURL": "https://github.com/beaur8-prog/office-studio/releases/download/v1.0.16/Office-Studio-1.0.16-win-x64-Setup.exe",
+    "releaseURL": "https://github.com/beaur8-prog/office-studio/releases/tag/v1.0.16",
+    "shareURLPreserved": true,
+    "privateVisitorTrackingPreserved": true,
+    "updateGuidanceFirst": true,
+    "securityWarningNearTop": true,
+    "verifiedAt": "2026-12-12T16:48:31.903551+00:00",
+    "verifiedLinks": 11,
+    "verifiedUpdateFeeds": 3,
+    "windowsVerification": "https://github.com/beaur8-prog/office-studio/actions/runs/48999306090",
+    "sourceCommit": "ffc3f579fe5f1dbe7af9978145cefd4c84515ad3"
+  },
+  "appSources": [
+    {
+      "id": "sheet",
+      "product": "Sheet Studio",
+      "version": "0.7.52",
+      "bundleId": "local.lattice.sheetstudio",
+      "assets": {
+        "win-x64": {
+          "filename": "Sheet-Studio-0.7.52-Windows-x64-Setup.exe",
+          "bytes": 103419553,
+          "sha256": "009834af88499f93a1eae5775959a9b2b38b9ce9f180144aef5d9bac3f123f88",
+          "url": "https://github.com/beaur8-prog/sheet-studio/releases/download/v0.7.52/Sheet-Studio-0.7.52-Windows-x64-Setup.exe"
+        }
+      },
+      "sourceCommit": "a6cf7dc5403f818f2c372205b57cf44861c53761"
+    },
+    {
+      "id": "slide",
+      "product": "Slide Studio",
+      "version": "1.6.27",
+      "bundleId": "local.slidestudio.app",
+      "assets": {
+        "win-x64": {
+          "filename": "Slide-Studio-Setup-x64.exe",
+          "bytes": 110353965,
+          "sha256": "38df3b6947eaa38d1401240cf9b382ec0d8db51b386c1dcd7e73af4b07388711",
+          "url": "https://github.com/beaur8-prog/slide-studio/releases/download/v1.6.27/Slide-Studio-Setup-x64.exe"
+        }
+      },
+      "sourceCommit": "8b615558a082d2c20c5036e058e216814e7fcf2b"
+    },
+    {
+      "id": "word",
+      "product": "Word Studio",
+      "version": "1.4.21",
+      "bundleId": "local.wordstudio.app",
+      "assets": {
+        "win-x64": {
+          "filename": "Word-Studio-1.4.21-windows-x64-setup.exe",
+          "bytes": 133320393,
+          "sha256": "c33594f9c90df54b4028f65fbb049bee0298f48ef329cecc719f58141ca83f80",
+          "url": "https://github.com/beaur8-prog/word-studio/releases/download/v1.4.21/Word-Studio-1.4.21-windows-x64-setup.exe"
+        }
+      },
+      "sourceCommit": "0b9a9f04357ae349ad91e179efd54f2be6d3e04a"
+    }
+  ],
+  "verification": {
+    "url": "https://github.com/beaur8-prog/office-studio/actions/runs/48999306090",
+    "sourceCommit": "ffc3f579fe5f1dbe7af9978145cefd4c84515ad3",
+    "verifiedInstallerSHA256": "0fbe4e63b88b5a9f33e0be3f400edd117ed883be4f865e81e3d5e1224e63549e",
+    "freshInstall": true,
+    "reinstall": true,
+    "uninstall": true,
+    "userDataPreserved": true,
+    "upgrades": [
+      {
+        "helper": true,
+        "to": "0.7.52",
+        "app": "sheet",
+        "nativeWindow": true,
+        "from": "0.7.51",
+        "normalClose": true
+      },
+      {
+        "helper": true,
+        "to": "1.6.27",
+        "app": "slide",
+        "nativeWindow": true,
+        "from": "1.6.26",
+        "normalClose": true
+      },
+      {
+        "helper": true,
+        "to": "1.4.21",
+        "app": "word",
+        "nativeWindow": true,
+        "from": "1.4.20",
+        "normalClose": true
+      }
+    ]
+  },
+  "appVerificationRuns": {
+    "sheet": "https://github.com/beaur8-prog/sheet-studio/actions/runs/48995960523",
+    "slide": "https://github.com/beaur8-prog/slide-studio/actions/runs/48997053398",
+    "word": "https://github.com/beaur8-prog/word-studio/actions/runs/48998352429"
+  },
+  "wordDocumentRegressionChecks": "https://github.com/beaur8-prog/word-studio/actions/runs/48996268876",
+  "sameWordProductSourceVerified": true
+}
