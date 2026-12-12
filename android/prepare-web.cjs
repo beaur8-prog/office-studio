@@ -44,16 +44,18 @@ async function main(){
   // The release must use the launcher resources already committed on main.
   // Non-release preparation also supports refreshing those resources for review.
   if(!release){
-  await fs.mkdir(path.join(res,'values'),{recursive:true});await fs.writeFile(path.join(res,'values/colors.xml'),`<resources><color name="brand">${colors[id]}</color></resources>\n`);
-  for(const [density,size] of Object.entries({mdpi:48,hdpi:72,xhdpi:96,xxhdpi:144,xxxhdpi:192})){
-   const folder=path.join(res,'mipmap-'+density);await fs.mkdir(folder,{recursive:true});await sharp(artwork[id]).resize(size,size).png().toFile(path.join(folder,'ic_launcher.png'));await fs.copyFile(path.join(folder,'ic_launcher.png'),path.join(folder,'ic_launcher_round.png'));
-  }
-  const draw=path.join(res,'drawable');await fs.mkdir(draw,{recursive:true});const mark=await sharp(artwork[id]).resize(288,288).png().toBuffer();await sharp({create:{width:432,height:432,channels:4,background:{r:0,g:0,b:0,alpha:0}}}).composite([{input:mark,left:72,top:72}]).png().toFile(path.join(draw,'ic_launcher_foreground.png'));
-  await fs.writeFile(path.join(draw,'ic_launcher_monochrome.xml'),`<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:pathData="${symbols[id]}" android:strokeColor="#FFFFFFFF" android:strokeWidth="4" android:fillColor="#00000000" android:strokeLineJoin="round"/></vector>`);
-  const folder=path.join(res,'mipmap-anydpi-v26');await fs.mkdir(folder,{recursive:true});const adaptive='<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/brand"/><foreground android:drawable="@drawable/ic_launcher_foreground"/><monochrome android:drawable="@drawable/ic_launcher_monochrome"/></adaptive-icon>\n';for(const name of ['ic_launcher.xml','ic_launcher_round.xml'])await fs.writeFile(path.join(folder,name),adaptive);
+   await fs.mkdir(path.join(res,'values'),{recursive:true});await fs.writeFile(path.join(res,'values/colors.xml'),`<resources><color name="brand">${colors[id]}</color></resources>\n`);
+   for(const [density,size] of Object.entries({mdpi:48,hdpi:72,xhdpi:96,xxhdpi:144,xxxhdpi:192})){
+    const folder=path.join(res,'mipmap-'+density);await fs.mkdir(folder,{recursive:true});await sharp(artwork[id]).resize(size,size).png().toFile(path.join(folder,'ic_launcher.png'));await fs.copyFile(path.join(folder,'ic_launcher.png'),path.join(folder,'ic_launcher_round.png'));
+   }
+   const draw=path.join(res,'drawable');await fs.mkdir(draw,{recursive:true});const mark=await sharp(artwork[id]).resize(288,288).png().toBuffer();await sharp({create:{width:432,height:432,channels:4,background:{r:0,g:0,b:0,alpha:0}}}).composite([{input:mark,left:72,top:72}]).png().toFile(path.join(draw,'ic_launcher_foreground.png'));
+   await fs.writeFile(path.join(draw,'ic_launcher_monochrome.xml'),`<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:pathData="${symbols[id]}" android:strokeColor="#FFFFFFFF" android:strokeWidth="4" android:fillColor="#00000000" android:strokeLineJoin="round"/></vector>`);
+   const folder=path.join(res,'mipmap-anydpi-v26');await fs.mkdir(folder,{recursive:true});const adaptive='<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/brand"/><foreground android:drawable="@drawable/ic_launcher_foreground"/><monochrome android:drawable="@drawable/ic_launcher_monochrome"/></adaptive-icon>\n';for(const name of ['ic_launcher.xml','ic_launcher_round.xml'])await fs.writeFile(path.join(folder,name),adaptive);
   }
   const files=[];async function visit(dir,prefix=''){for(const e of (await fs.readdir(dir,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))){const next=path.posix.join(prefix,e.name);if(e.isDirectory())await visit(path.join(dir,e.name),next);else{const b=await fs.readFile(path.join(dir,e.name));files.push({path:next,bytes:b.length,sha256:crypto.createHash('sha256').update(b).digest('hex')});}}}await visit(assets);hashes[id]={version,...(release?{sourceRef:'main',sourceCommit:sourceCommits[id]}:{}),assetFiles:files,iconSourceSHA256:crypto.createHash('sha256').update(await fs.readFile(iconInput)).digest('hex'),launcherDensities:5,adaptiveIcon:true,roundIcon:true,monochromeIcon:true};
  }
- await fs.mkdir(path.dirname(manifest),{recursive:true});await fs.writeFile(path.join(root,'android/manifests/web-assets.json'),JSON.stringify(hashes,null,2)+'\n');console.log('Packaged offline web assets and icons for: '+selected.join(', '));
+ await fs.mkdir(path.dirname(manifest),{recursive:true});
+ await fs.writeFile(manifest,JSON.stringify(hashes,null,2)+'\n');
+ console.log('Packaged offline web assets and icons for: '+selected.join(', '));
 }
 main().catch(e=>{console.error(e.stack);process.exitCode=1;});
