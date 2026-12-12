@@ -40,11 +40,11 @@ Word만 versionName 1.0.4/versionCode 5로 조립·서명하고 로컬 첨부로
 
 ## 배포 순서
 
-1. 사용자 작업본을 보존하고 최신 개발 Git을 별도 복제본으로 가져옵니다. `source-lock.json`에 포함 커밋을 고정하고 변경 앱의 versionName/versionCode를 올립니다.
-2. 변경 앱의 프런트엔드를 빌드하고 APK 자산을 준비합니다. JDK 17·SDK 36·Build Tools 36.0.0과 기존 정식 서명 키를 사용해 해당 앱의 `:app:assemble<Id>Release`만 실행합니다. 앱 ID와 서명 키를 유지합니다.
-3. `python3 android/package-changed-apks.py`로 APK·BUILD·SHA256SUMS와 문서를 준비합니다. 인접 `records`의 이전 빌드·페이지·캐시 기록을 사용합니다. 공개 APK URL은 같은 리토스 페이지의 첨부 주소로 기록합니다.
-4. `npm run publish:android -- --basic-checks`로 기본 검증 기록을 확인한 뒤 기존 페이지에 첨부합니다. 기본 검증은 관련 단위·브라우저 검사, 빌드, 서명·앱 ID·버전, APK 웹 자산·아이콘·인쇄 클래스와 다운로드 무결성을 포함합니다. 실제 기기 설치·OS 인쇄 시험과 구분합니다. 명시적으로 검사를 생략하는 별도 요청에만 `--skip-tests`와 해당 BUILD 기록을 사용합니다.
-5. 실제 공개 다운로드의 파일명·전체 바이트·SHA-256을 확인하고, 영구 첨부와 필요한 기록을 남긴 뒤 임시 빌드·복제본을 정리합니다.
+1. Office Studio와 변경 앱의 소스를 각각 `main`에 병합하고 GitHub에 푸시합니다. 변경 앱의 `ref`를 `main`으로 지정하고, `sourceCommit`과 `upstreamCommit`을 해당 앱의 현재 `main` 커밋으로 고정합니다. 새 versionName/versionCode와 호스트 설정을 커밋해 Office Studio `main`에 올립니다.
+2. `node android/prepare-web.cjs --release slide`처럼 변경 앱을 지정해 프런트엔드와 APK 자산을 준비합니다. 인접 `slide-studio`, `sheet-studio`, `word-studio` 체크아웃을 사용하며, 다른 위치는 `OFFICE_ANDROID_SOURCES`로 지정할 수 있습니다. 앱의 의존성은 미리 설치합니다. JDK 17·SDK 36·Build Tools 36.0.0과 기존 정식 서명 키를 사용해 해당 앱의 `:app:assemble<Id>Release`만 실행합니다. 앱 ID와 서명 키를 유지합니다.
+3. `python3 android/package-changed-apks.py`로 APK·BUILD·SHA256SUMS와 게시 초안을 `release/android/<배포버전>/`에 준비합니다. 인접 `records`의 이전 빌드·페이지·캐시 기록을 사용합니다. 공개 APK URL은 같은 리토스 페이지의 첨부 주소로 기록합니다.
+4. 같은 `main` 커밋에서 `npm run publish:android -- --basic-checks`로 기본 검증 기록을 확인한 뒤 기존 페이지에 첨부합니다. 기본 검증은 관련 단위·브라우저 검사, 빌드, 서명·앱 ID·버전, APK 웹 자산·아이콘·인쇄 클래스와 다운로드 무결성을 포함합니다. 실제 기기 설치·OS 인쇄 시험과 구분합니다. 명시적으로 검사를 생략하는 별도 요청에만 `--skip-tests`와 해당 BUILD 기록을 사용합니다.
+5. 실제 공개 다운로드의 파일명·전체 바이트·SHA-256을 확인하고, 게시가 끝나면 갱신된 `publication/android/` 기록을 `main`에 커밋하고 임시 빌드·복제본을 정리합니다.
 
 ## 로컬 파일 선택과 보존
 

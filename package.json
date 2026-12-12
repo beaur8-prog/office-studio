@@ -12,7 +12,10 @@
     "fetch:mac": "node mac/fetch.cjs",
     "package:mac": "node mac/build.cjs",
     "test:mac": "node mac/test-native.cjs",
-    "publish:android": "node android/publish-lithos.cjs --publish --update"
+    "publish:android": "node android/publish-lithos.cjs --publish --update",
+    "release:check": "node scripts/check-release-main.cjs",
+    "release:win": "npm run release:check && npm run package:win",
+    "release:mac": "npm run release:check && npm run package:mac"
   },
   "engines": {
     "node": ">=22.12.0"

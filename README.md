@@ -45,6 +45,9 @@ Sheet 0.7.51의 차트·입력 검증·서식과 파일 호환성, Slide 1.6.26�
 
 ## 다시 빌드하기
 
+새 릴리스는 변경 사항을 GitHub `main`에 올린 뒤 그 커밋에서 빌드합니다. Windows는 `npm run release:win`, Mac은 `npm run release:mac`을 사용합니다. GitHub 릴리스의 새 태그는 검증한 빌드 커밋을 가리켜야 합니다. 배포 직전에 `npm run release:check`로 다시 확인합니다. Android는 [Android 배포 절차](android/README.md)를 따릅니다.
+
+
 Node.js 22.12 이상을 사용합니다. 이 배포 프로젝트 자체에는 npm 의존성이 없습니다.
 
 ```sh

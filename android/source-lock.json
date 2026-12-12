@@ -13,11 +13,11 @@
     },
     "slide": {
       "repository": "beaur8-prog/slide-studio",
-      "ref": "codex/android-1.0.8",
-      "sourceCommit": "367055a6446ee18af14d2bfe437592fcbf201c3e",
+      "ref": "main",
+      "sourceCommit": "42a208cfeebf4d379ae2c369579dd5ea70b4766c",
       "version": "1.0.8",
       "versionCode": 9,
-      "upstreamCommit": "bd5c5143fe9148cdac075f2ff23baf2a9b5e1f19"
+      "upstreamCommit": "42a208cfeebf4d379ae2c369579dd5ea70b4766c"
     },
     "word": {
       "repository": "beaur8-prog/word-studio",
@@ -136,6 +136,14 @@
       "presentationPlaybackVerifiedMiB": 192,
       "androidDebugBuildPassed": true,
       "androidDeviceTested": false
+    },
+    "lastPublishedSlideSource": {
+      "repository": "beaur8-prog/slide-studio",
+      "ref": "codex/android-1.0.8",
+      "sourceCommit": "367055a6446ee18af14d2bfe437592fcbf201c3e",
+      "version": "1.0.8",
+      "versionCode": 9,
+      "upstreamCommit": "bd5c5143fe9148cdac075f2ff23baf2a9b5e1f19"
     }
   }
 }

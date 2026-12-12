@@ -12,6 +12,8 @@ from apk_basic_checks import verify_apk
 
 s = Path(__file__).resolve().parent.parent
 r = s.parent
+source = subprocess.check_output(
+    ['node', 'scripts/check-release-main.cjs'], cwd=s, text=True).strip()
 lock = json.loads((s / 'android/source-lock.json').read_text())
 policy = json.loads((s / 'android/distribution-policy.json').read_text())
 assert policy['mode'] == 'lithos-local-attachments' and policy['publishGitHubRelease'] is False and policy['uploadAPKsToGitHub'] is False
@@ -45,33 +47,41 @@ def sha(file):
 
 apps = []
 basic_checks = []
-asset_manifests = json.loads((s / 'android/manifests/web-assets.json').read_text())
+asset_manifests = json.loads((out / 'web-assets.json').read_text())
+for app_id in changed:
+    pin = lock['apps'][app_id]
+    manifest = asset_manifests.get(app_id, {})
+    if (pin['ref'] != 'main' or pin['sourceCommit'] != pin['upstreamCommit']
+            or manifest.get('sourceRef') != 'main' or manifest.get('sourceCommit') != pin['sourceCommit']
+            or manifest.get('version') != pin['version']):
+        raise SystemExit(f'Prepare exact main web assets before packaging: {app_id}')
+
 for old in prior['apps']:
     id = old['id']
     app = {**old, 'rebuilt': id in changed}
     if id in changed:
-        source = lock['apps'][id]
-        assert source['versionCode'] > old['versionCode']
+        app_source = lock['apps'][id]
+        assert app_source['versionCode'] > old['versionCode']
         apk = s / 'android/app/build/outputs/apk' / id / 'release' / f'app-{id}-release.apk'
         certificate = subprocess.check_output(
             [str(sdk / 'apksigner'), 'verify', '--print-certs', str(apk)], env=env, text=True)
         assert 'certificate SHA-256 digest: ' + old['certificateSHA256'] in certificate
         manifest = subprocess.check_output([str(sdk / 'aapt2'), 'dump', 'badging', str(apk)], text=True)
-        for field in [f"name='{old['applicationId']}'", f"versionName='{source['version']}'",
-                      f"versionCode='{source['versionCode']}'", "minSdkVersion:'29'", "targetSdkVersion:'36'"]:
+        for field in [f"name='{old['applicationId']}'", f"versionName='{app_source['version']}'",
+                      f"versionCode='{app_source['versionCode']}'", "minSdkVersion:'29'", "targetSdkVersion:'36'"]:
             assert field in manifest, field
         assert 'application-debuggable' not in manifest
+        checks = verify_apk(apk, id, asset_manifests[id], s / 'android/app/src/main/assets/studio-host.js', sdk)
         if basic:
-            checks = verify_apk(apk, id, asset_manifests[id], s / 'android/app/src/main/assets/studio-host.js', sdk)
-            basic_checks.append({'id': id, 'version': source['version'], 'versionCode': source['versionCode'],
+            basic_checks.append({'id': id, 'version': app_source['version'], 'versionCode': app_source['versionCode'],
                                  'sha256': sha(apk), 'signature': True, 'compiledManifest': True, **checks})
-        filename = f"{id.title()}-Studio-{source['version']}-Android.apk"
+        filename = f"{id.title()}-Studio-{app_source['version']}-Android.apk"
         file = out / filename
         shutil.copy2(apk, file)
-        app.update(version=source['version'], versionCode=source['versionCode'],
+        app.update(version=app_source['version'], versionCode=app_source['versionCode'],
                    filename=filename, bytes=file.stat().st_size, sha256=sha(file),
-                   sourceCommit=source['sourceCommit'], upstreamCommit=source['upstreamCommit'],
-                   offlineAssetsVerified=True if basic else None)
+                   sourceCommit=app_source['sourceCommit'], upstreamCommit=app_source['upstreamCommit'],
+                   offlineAssetsVerified=True)
         (r / 'records' / (id + '-signature.txt')).write_text(certificate)
         (r / 'records' / (id + '-manifest.txt')).write_text(manifest)
     href = 'attachments/office-studio-android/' + app['filename']
@@ -80,7 +90,6 @@ for old in prior['apps']:
     app['downloadURL'] = before['url'] + '/download/' + hashlib.sha256(('앱/attachments/office-studio-android/' + app['filename']).encode()).hexdigest()[:32]
     apps.append(app)
 
-source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=s, text=True).strip()
 if basic:
     proof = {'schema': 1, 'level': 'basic', 'passed': True, 'sourceCommit': source,
              'apps': basic_checks, 'frontendChecks': frontend, 'browserChecks': browsers,
@@ -96,7 +105,7 @@ build = {
     'tests': {'status': 'basic' if basic else 'skipped', 'executed': basic, 'explicitlyAuthorized': True,
               'reason': 'Basic source/browser/APK verification requested' if basic else 'Fast publication with tests omitted per established user instruction',
               'installationTested': False, 'functionalTested': basic, 'browserUITested': basic, 'nativeDeviceTested': False},
-    'checks': {'signature': True, 'compiledManifest': True, 'offlineAssets': basic, 'launcherIcons': basic, 'printBridgeClasses': basic, 'basicVerification': basic, 'nativeDeviceTests': False},
+    'checks': {'signature': True, 'compiledManifest': True, 'offlineAssets': True, 'launcherIcons': True, 'printBridgeClasses': True, 'basicVerification': basic, 'nativeDeviceTests': False},
     'physicalDeviceTested': False,
 }
 (out / 'BUILD-android.json').write_text(json.dumps(build, ensure_ascii=False, indent=2) + '\n')
@@ -177,19 +186,15 @@ assert body.split('# 오피스 스튜디오 Android')[0] == before['content'].sp
 assert '-APKs.zip' not in body
 for a in apps:
     assert a['downloadURL'] in body or 'attachments/office-studio-android/' + a['filename'] in body
-pub = s / 'publication/android'
-(pub / 'downloads-ready.md').write_text(body)
-prior_publication = json.loads((pub / 'PUBLISHED.json').read_text()) if (pub / 'PUBLISHED.json').exists() else {}
-(pub / 'PUBLISHED.json').write_text(json.dumps({
-    'version': prior['version'], 'title': before['title'], 'url': before['url'],
-    'source': '앱/오피스 스튜디오 Android 다운로드.md',
-    'downloadMode': 'lithos-attachments', 'distribution': 'local-only',
-    'contentSHA256': before['contentSHA256'], 'readOnly': True, 'expiresAt': None,
-    **({'downloadMode': 'lithos-attachments'} if prior_publication.get('downloadMode') == 'lithos-attachments' and prior_publication.get('url') == before['url'] else {}),
-}, ensure_ascii=False, indent=2) + '\n')
+previous_publication = json.loads((s / 'publication/android/PUBLISHED.json').read_text())
+if (previous_publication['version'] != prior['version']
+        or previous_publication['url'] != before['url']
+        or previous_publication['contentSHA256'] != before['contentSHA256']):
+    raise SystemExit('Refresh the previous Android publication record on main before packaging.')
+(out / 'downloads-ready.md').write_text(body)
 commits = '\n'.join(f"- {a['name']} {a['version']}: 최신 소스 `{a['upstreamCommit']}`, 배포 소스 `{a['sourceCommit']}`"
                     for a in apps if a['rebuilt'])
-(pub / 'release-notes.md').write_text(f'''Office Studio Android {version} — 변경 앱 갱신
+(out / 'release-notes.md').write_text(f'''Office Studio Android {version} — 변경 앱 갱신
 
 {details}
 
