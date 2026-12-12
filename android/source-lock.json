@@ -13,11 +13,11 @@
     },
     "slide": {
       "repository": "beaur8-prog/slide-studio",
-      "ref": "codex/android-1.0.8",
-      "sourceCommit": "367055a6446ee18af14d2bfe437592fcbf201c3e",
+      "ref": "main",
+      "sourceCommit": "42a208cfeebf4d379ae2c369579dd5ea70b4766c",
       "version": "1.0.8",
       "versionCode": 9,
-      "upstreamCommit": "bd5c5143fe9148cdac075f2ff23baf2a9b5e1f19"
+      "upstreamCommit": "42a208cfeebf4d379ae2c369579dd5ea70b4766c"
     },
     "word": {
       "repository": "beaur8-prog/word-studio",
@@ -44,7 +44,106 @@
     "nativeDeviceTests": false
   },
   "combinedZIP": false,
-  "nativeSlideHostUpstreamCommit": "612555c1aa480fe57a573039ae943ad92e085619",
+  "nativeSlideHostUpstreamCommit": "248c58f4517e3e8b6aa2a23e0bd3a65e0e353a36",
   "nativeWordHostUpstreamCommit": "434829094550a95c05b2bcea0af644699a6fc5a1",
-  "nativeSheetHostUpstreamCommit": "c5a2a04987a649c79d20eff0c664fa8e8303736b"
+  "nativeSheetHostUpstreamCommit": "c5a2a04987a649c79d20eff0c664fa8e8303736b",
+  "development": {
+    "status": "Slide development changes integrated alongside latest published Android baseline",
+    "baselineAppVersion": "1.0.8",
+    "baselineHostCommit": "e5b035e0902c15179fed04691bff08d29a147a1c",
+    "nativeVerificationCommit": "5b3dcb2de684492a46c445f0944f4f53ccf25024",
+    "requiresVersionBumpBeforeRelease": true,
+    "changes": [
+      "Context menu bounds respect visual viewport, resolved Android insets and editor footer",
+      "Scrollable menus retain reachable last action; dynamic insets update placement",
+      "Android context menu stays above transient notifications and owns pointer events"
+    ],
+    "verification": {
+      "browserPassed": 18,
+      "androidMenuCases": 8,
+      "desktopObjectCases": 5,
+      "partialTextSelectionCases": 5,
+      "webBuildsPassed": [
+        "main",
+        "Android 1.0.6 source branch"
+      ],
+      "nativeMenuPassed": 1,
+      "nativeSdk": 36,
+      "nativeWebView": "133.0.6943.137",
+      "nativeResolution": "1280x800",
+      "nativeDensityDpi": 160,
+      "nativeCrashBufferEmpty": true,
+      "oneUIHardwareTested": false
+    },
+    "note": "Root version/tests describe the published baseline. Debug QA APK only; APK/links/documents unchanged. Preserve local attachment distribution policy and existing signatures on a later authorized release.",
+    "presentationControls": {
+      "nativeVerificationCommit": "877314aa6a6c77ba57f8174da10012c2a047b828",
+      "changes": [
+        "Drawing toolbar folds on opening pen/laser tools and supports explicit hide",
+        "Small labeled corner trigger reopens tools while preserving ink and mode",
+        "Android presentation covers editor notifications so touch controls remain reachable"
+      ],
+      "verification": {
+        "browserPassed": 30,
+        "nativeTouchPassed": 1,
+        "nativeSdk": 36,
+        "nativeWebView": "133.0.6943.137",
+        "nativeResolution": "1280x800",
+        "nativeDensityDpi": 160,
+        "nativeCrashBufferEmpty": true,
+        "oneUIHardwareTested": false,
+        "webBuildsPassed": [
+          "main",
+          "Android 1.0.6 source branch"
+        ],
+        "nativeBuildPassed": true
+      },
+      "report": "android/qa/SLIDE-PRESENTATION-TOOLS-2026-11-08.md",
+      "publicReleaseUpdated": false
+    },
+    "printing": {
+      "nativeImplementationCommit": "3161d4eaf42a99f18ba962708158f435cba8e3bd",
+      "nativeVerificationCommit": "6809ca7bc15255484c3cdd28b6e97ddb3e1d510a",
+      "report": "android/qa/SLIDE-PRINT-2026-11-08.md",
+      "verification": {
+        "browserPassed": 8,
+        "nativeSystemPrintPassed": 1,
+        "nativeSdk": 36,
+        "nativeWebView": "133.0.6943.137",
+        "nativeResolution": "1280x800",
+        "pdfPages": 2,
+        "pdfPageSizePoints": [
+          841,
+          595
+        ],
+        "pdfVisuallyVerified": true,
+        "nativeCrashBufferEmpty": true,
+        "oneUIHardwareTested": false,
+        "physicalPrinterTested": false,
+        "webBuildsPassed": [
+          "main",
+          "Android 1.0.6 source branch"
+        ],
+        "nativeDebugBuildPassed": true
+      },
+      "publicReleaseUpdated": false
+    },
+    "deferredMp4": {
+      "nativeImportCommit": "248c58f4517e3e8b6aa2a23e0bd3a65e0e353a36",
+      "archiveExpandedLimitMiB": 200,
+      "embeddedMp4LimitMiB": 192,
+      "deferredAboveMiB": 20,
+      "presentationPlaybackVerifiedMiB": 192,
+      "androidDebugBuildPassed": true,
+      "androidDeviceTested": false
+    },
+    "lastPublishedSlideSource": {
+      "repository": "beaur8-prog/slide-studio",
+      "ref": "codex/android-1.0.8",
+      "sourceCommit": "367055a6446ee18af14d2bfe437592fcbf201c3e",
+      "version": "1.0.8",
+      "versionCode": 9,
+      "upstreamCommit": "bd5c5143fe9148cdac075f2ff23baf2a9b5e1f19"
+    }
+  }
 }

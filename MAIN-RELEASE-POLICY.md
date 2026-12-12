@@ -11,7 +11,7 @@
 | Android | 1.0.16, `e5b035e` / `android-v1.0.16` | Sheet 1.0.7/code8, Slide 1.0.8/code9, Word 1.0.8/code9 |
 | Sheet 네이티브 QA | `c5a2a04` | 핀치·Ctrl+휠·편집·뷰어·복구·인쇄 10개 검사 및 격리 빌드 옵션 |
 
-Android 제품 호스트 파일은 최신 Android 배포본과 동일하게 보존했다. 이전 QA 브랜치의 앱 버전·오래된 Word/Slide 호스트·자산 목록으로 되돌리지 않는다. QA의 `.qa` 앱 ID와 debug 서명은 `-PsheetQa`를 사용한 시험 빌드에만 적용한다. 정식 서명·앱 ID·실제 공개 파일·리토스 서버와 페이지는 이번 Git 통합으로 바뀌지 않는다.
+Android 제품 호스트 파일은 최신 원격 main(021e44d)의 Slide 가져오기 개선까지 그대로 보존했다. 이전 QA 브랜치의 앱 버전·오래된 Word/Slide 호스트·자산 목록으로 되돌리지 않는다. QA의 `.qa` 앱 ID와 debug 서명은 `-PsheetQa`를 사용한 시험 빌드에만 적용한다. 정식 서명·앱 ID·실제 공개 파일·리토스 서버와 페이지는 이번 Git 통합으로 바뀌지 않는다.
 
 ## 이후 배포 절차
 

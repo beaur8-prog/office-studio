@@ -3,7 +3,7 @@
 // desktop shares, tunnel, copy-link UI and private statistics remain in place.
 const fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto');
 const {execFileSync}=require('node:child_process');
-const {checkMainRelease}=require('../scripts/check-main-release.cjs');
+const {requireReleaseMain}=require('../scripts/check-release-main.cjs');
 const root=path.resolve(__dirname,'..'),pid=Number(process.env.LITHOS_PID||18533);
 const directory=path.join(os.homedir(),'Library/Application Support/Lithos/shares');
 const vaultRoot=path.join(os.homedir(),'Lithos Vault');
@@ -18,21 +18,23 @@ async function main(){
  const version=JSON.parse(await fs.readFile(path.join(root,'android/source-lock.json'),'utf8')).version;
  const e={pid,directory,vaultRoot,publish,directDownloads:true,source:'앱/오피스 스튜디오 Android 다운로드.md',title:'오피스 스튜디오 Android'};
  if(publish){
-  checkMainRelease({cwd:root});
+  const sourceCommit=requireReleaseMain(root);
   e.update=process.argv.includes('--update');if(e.update){const previous=JSON.parse(await fs.readFile(path.join(root,'publication/android/PUBLISHED.json'),'utf8'));e.directDownloads=e.directDownloads||previous.downloadMode==='lithos-attachments';if(!e.directDownloads){try{const saved=JSON.parse(await fs.readFile(path.join(root,'publication/android/DOWNLOADS.json'),'utf8'));e.directDownloads=saved.mode==='lithos-attachments'&&saved.page===previous.url;}catch(error){if(error.code!=='ENOENT')throw error;}}e.previousHash=previous.contentSHA256;e.previousURL=previous.url;e.previousToken=new URL(previous.url).pathname.split('/').at(-1);}
   const build=JSON.parse(await fs.readFile(path.join(root,'release/android',version,'BUILD-android.json'),'utf8'));
+  if(build.sourceCommit!==sourceCommit)throw Error('Android APK package was not built from the current main commit');
   if(basicChecks){
    const proof=JSON.parse(await fs.readFile(path.join(root,'release/android',version,'BASIC-VERIFICATION.json'),'utf8'));
    if(build.tests?.status!=='basic'||build.tests?.executed!==true||!build.checks?.basicVerification||!proof.passed||proof.level!=='basic'||proof.apps.length!==build.changedApps.length)throw Error('Basic verification is incomplete');
    for(const id of build.changedApps){const app=build.apps.find(a=>a.id===id),check=proof.apps.find(a=>a.id===id);if(!check||check.sha256!==app.sha256||check.version!==app.version||check.versionCode!==app.versionCode||!check.signature||!check.compiledManifest||!check.offlineAssets||!check.compiledLauncherIcons||!check.nativeBridge||!check.compiledPrintClass)throw Error('Basic APK verification mismatch: '+id);}
   }else if(skipTests){if(build.tests?.status!=='skipped'||build.tests?.executed!==false||build.tests?.explicitlyAuthorized!==true)throw Error('Explicit no-test release record required');}
   else{const proof=JSON.parse(await fs.readFile(path.join(root,'release/android',version,'ANDROID-VERIFICATION.json'),'utf8'));if(!build.checks?.nativeDeviceTests||!proof.passed||proof.profiles.length!==2||proof.profiles.some(p=>!p.passed))throw Error('Android native verification is incomplete');}
-  e.content=await fs.readFile(path.join(root,'publication/android/downloads-ready.md'),'utf8');e.contentHash=hash(e.content);
+  const releaseDir=path.join(root,'release/android',version);
+  e.content=await fs.readFile(path.join(releaseDir,'downloads-ready.md'),'utf8');e.contentHash=hash(e.content);
+  e.releaseNotes=await fs.readFile(path.join(releaseDir,'release-notes.md'),'utf8');
   if(!e.content.startsWith('> **Android 설치 안내')||!e.content.includes('# 오피스 스튜디오 Android'))throw Error('Android draft format changed');
   if(!e.update)throw Error('Local attachments require the existing Android share');
   const prepared=await require('./direct-downloads.cjs').prepareDirectDownloads({root,build,content:e.content,baseURL:e.previousURL,vaultRoot});
   e.content=prepared.content;e.contentHash=hash(e.content);e.directFiles=prepared.files;
-  await fs.writeFile(path.join(root,'publication/android/downloads-ready.md'),e.content);
  }
  if(execFileSync('ps',['-p',String(pid),'-o','command='],{encoding:'utf8'}).trim()!=='/Applications/Lithos.app/Contents/MacOS/Lithos')throw Error('Lithos process identity changed');
  if(await fetch('http://127.0.0.1:9229/json/list').then(()=>true,()=>false))throw Error('Existing inspector left untouched');
@@ -130,7 +132,11 @@ async function main(){
   }`})).value;
   await fs.mkdir(path.join(root,'test-results/android-lithos'),{recursive:true});
   await fs.writeFile(path.join(root,'test-results/android-lithos',publish?'maintenance-receipt.json':'ready.json'),JSON.stringify(result,null,2)+'\n');
-  if(publish){await fs.mkdir(path.join(root,'publication/android'),{recursive:true});const publicRecord={version,title:result.title,url:result.url,source:result.source,contentSHA256:result.contentSHA256,readOnly:true,expiresAt:result.expiresAt,...(e.directFiles?{downloadMode:'lithos-attachments',distribution:'local-only'}:{})};await fs.writeFile(path.join(root,'publication/android/PUBLISHED.json'),JSON.stringify(publicRecord,null,2)+'\n');}
+  if(publish){
+   const publicationDir=path.join(root,'publication/android');
+   await fs.mkdir(publicationDir,{recursive:true});
+   await fs.writeFile(path.join(publicationDir,'downloads-ready.md'),e.content);
+   await fs.writeFile(path.join(publicationDir,'release-notes.md'),e.releaseNotes);const publicRecord={version,title:result.title,url:result.url,source:result.source,contentSHA256:result.contentSHA256,readOnly:true,expiresAt:result.expiresAt,...(e.directFiles?{downloadMode:'lithos-attachments',distribution:'local-only'}:{})};await fs.writeFile(path.join(root,'publication/android/PUBLISHED.json'),JSON.stringify(publicRecord,null,2)+'\n');}
   console.log(JSON.stringify(result,null,2));
  }finally{
   if(owns){try{await call('Runtime.releaseObjectGroup',{objectGroup:'android-publication'});await call('Runtime.evaluate',{expression:"setTimeout(()=>process.getBuiltinModule('inspector').close(),200);'closing'",returnByValue:true});}finally{ws.close();}
