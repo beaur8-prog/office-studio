@@ -4,6 +4,12 @@
 
 [Mac 리토스 배포 페이지](https://threatened-sub-counsel-switched.trycloudflare.com/s/7ef9c9402c857485a69bb9e8e0c441f57e1025bc8dd9d002) · [Mac Apple Silicon 설치 파일](https://github.com/beaur8-prog/office-studio/releases/download/mac-v1.0.8/Office-Studio-1.0.8-mac-arm64-Setup.pkg) · [Mac 배포 안내](publication/mac/downloads-ready.md)
 
+[Android 리토스 배포 페이지](https://sentence-durable-databases-toys.trycloudflare.com/s/7ee660ab4fe42ff63c8aa9495bab1f1bfcdedc214e038c2a) · [Android APK 다운로드 안내](publication/android/downloads-ready.md) · [Android 빌드·배포 안내](android/README.md)
+
+Android 설치 파일은 위 리토스 페이지의 **APK 바로 받기**에서 직접 내려받습니다. Android는 로컬에서 빌드한 APK를 바로 첨부하며 GitHub 릴리스 생성·APK 업로드·재다운로드를 배포 절차에 넣지 않습니다.
+
+Android판은 **Sheet Studio 1.0.6**, **Slide Studio 1.0.7**, **Word Studio 1.0.5**이며 Android 10 이상에서 개별 APK로 설치합니다. 현재 Android 배포는 단위·브라우저·빌드·APK 기본 검증을 수행했습니다. 실제 기기 설치·OS 인쇄 검사는 포함하지 않습니다. Android는 개별 APK만 제공하며 통합 ZIP은 제공을 중단했습니다. Android 업데이트는 새 APK를 기존 앱 위에 직접 설치하는 방식입니다. Android 릴리스는 Windows latest와 Mac 업데이트 피드에 영향을 주지 않습니다.
+
 Sheet Studio, Slide Studio, Word Studio를 묶어 설치하는 배포 프로젝트입니다. 기존 Windows x64 통합본과 별도 Mac Apple Silicon 통합본을 관리합니다. 아래 내용과 루트 잠금 파일은 Windows 배포용이며, Mac 배포 절차와 잠금 파일은 [mac/README.md](mac/README.md)에 있습니다.
 
 | 구성 | 포함 버전 |

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "version": "1.0.16",
+  "versionCode": 2,
+  "apps": {
+    "sheet": {
+      "repository": "beaur8-prog/sheet-studio",
+      "ref": "codex/android-1.0.7",
+      "sourceCommit": "206c5bc6206677e0beec264fb6a4b33e6999aa14",
+      "version": "1.0.7",
+      "versionCode": 8,
+      "upstreamCommit": "aab43ec743ff52e4ee0f084e87874b22acf82ad6"
+    },
+    "slide": {
+      "repository": "beaur8-prog/slide-studio",
+      "ref": "codex/android-1.0.8",
+      "sourceCommit": "367055a6446ee18af14d2bfe437592fcbf201c3e",
+      "version": "1.0.8",
+      "versionCode": 9,
+      "upstreamCommit": "bd5c5143fe9148cdac075f2ff23baf2a9b5e1f19"
+    },
+    "word": {
+      "repository": "beaur8-prog/word-studio",
+      "ref": "codex/android-1.0.8",
+      "sourceCommit": "ab6e364a1b51cf6c568c9682150aef918fd0f57f",
+      "version": "1.0.8",
+      "versionCode": 9,
+      "upstreamCommit": "ad17cd35525f96aab7cbb2b651070660a6df1380"
+    }
+  },
+  "minSdk": 29,
+  "targetSdk": 36,
+  "androidGradlePlugin": "8.13.2",
+  "gradle": "8.13",
+  "webkit": "1.14.0",
+  "changedApps": [
+    "word"
+  ],
+  "tests": {
+    "status": "basic",
+    "executed": true,
+    "level": "basic",
+    "reason": "Latest all-platform release with basic source/browser/APK verification",
+    "nativeDeviceTests": false
+  },
+  "combinedZIP": false,
+  "nativeSlideHostUpstreamCommit": "612555c1aa480fe57a573039ae943ad92e085619",
+  "nativeWordHostUpstreamCommit": "434829094550a95c05b2bcea0af644699a6fc5a1",
+  "nativeSheetHostUpstreamCommit": "c5a2a04987a649c79d20eff0c664fa8e8303736b"
+}
