@@ -2,7 +2,7 @@
 
 const { execFileSync } = require('node:child_process');
 
-function requireReleaseMain(cwd) {
+function requireReleaseMain(cwd, { tag } = {}) {
   const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
   const branch = git('branch', '--show-current');
   if (branch !== 'main' || (process.env.GITHUB_REF && process.env.GITHUB_REF !== 'refs/heads/main')) {
@@ -14,6 +14,12 @@ function requireReleaseMain(cwd) {
   const commit = git('rev-parse', 'HEAD');
   const remote = git('ls-remote', '--exit-code', 'origin', 'refs/heads/main').split(/\s+/)[0];
   if (commit !== remote) throw new Error('Release source must match the current origin/main commit.');
+  if (tag) {
+    if (!/^(?:v|mac-v|android-v)\d+\.\d+\.\d+$/.test(tag)) throw new Error('Invalid release tag.');
+    const source = git('rev-parse', '--verify', `refs/tags/${tag}^{commit}`);
+    try { git('merge-base', '--is-ancestor', source, commit); }
+    catch { throw new Error('The release tag is not included in main. Merge its source first.'); }
+  }
   return commit;
 }
 
@@ -21,7 +27,7 @@ module.exports = { requireReleaseMain };
 
 if (require.main === module) {
   try {
-    console.log(requireReleaseMain(process.cwd()));
+    console.log(requireReleaseMain(process.cwd(), { tag: process.argv[2] }));
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
