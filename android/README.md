@@ -40,6 +40,8 @@ Word만 versionName 1.0.4/versionCode 5로 조립·서명하고 로컬 첨부로
 
 ## 배포 순서
 
+먼저 관련 변경을 main에 반영하고 최신 main에서 `npm run release:check`를 통과해야 합니다. Sheet 소스는 Sheet main의 포함 커밋에 고정하며, 플랫폼별 버전은 현재 잠금 파일에서 유지합니다. [main 기준 배포](../MAIN-RELEASE-POLICY.md).
+
 1. 사용자 작업본을 보존하고 최신 개발 Git을 별도 복제본으로 가져옵니다. `source-lock.json`에 포함 커밋을 고정하고 변경 앱의 versionName/versionCode를 올립니다.
 2. 변경 앱의 프런트엔드를 빌드하고 APK 자산을 준비합니다. JDK 17·SDK 36·Build Tools 36.0.0과 기존 정식 서명 키를 사용해 해당 앱의 `:app:assemble<Id>Release`만 실행합니다. 앱 ID와 서명 키를 유지합니다.
 3. `python3 android/package-changed-apks.py`로 APK·BUILD·SHA256SUMS와 문서를 준비합니다. 인접 `records`의 이전 빌드·페이지·캐시 기록을 사용합니다. 공개 APK URL은 같은 리토스 페이지의 첨부 주소로 기록합니다.
@@ -57,3 +59,7 @@ Word만 versionName 1.0.4/versionCode 5로 조립·서명하고 로컬 첨부로
 Android는 현재 새 APK를 기존 앱 위에 직접 설치해 업데이트합니다. 자동 업데이트와 통합 ZIP은 제공하지 않습니다. Windows latest·Mac 릴리스와 자동 업데이트 피드는 별개로 유지합니다.
 
 구 GitHub 기반 스크립트와 [과거 배포 기록](HISTORICAL-RELEASES.md)은 이력이며 현재 Android 배포에서 실행하지 않습니다. 기존 GitHub 공개 자산은 이번 정책 변경으로 삭제하거나 바꾸지 않습니다.
+
+## Sheet 네이티브 회귀 검사
+
+격리 패키지 `.qa`를 사용하는 [10개 검사](qa/results/sheet-gesture-zoom-20261110.md)를 main에 통합했습니다. `.github/workflows/android-sheet-lifecycle.yml`은 main의 관련 변경 또는 수동 실행 시 고정된 Sheet 소스와 현재 호스트를 빌드·검사합니다. 공개 APK·정식 서명·리토스 갱신을 수행하지 않습니다. `-PsheetQa`를 지정한 debug 검사만 앱 ID에 `.qa`를 붙이며, 정식 빌드의 기존 앱 ID·버전·서명은 유지합니다.

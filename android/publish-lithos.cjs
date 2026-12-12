@@ -3,6 +3,7 @@
 // desktop shares, tunnel, copy-link UI and private statistics remain in place.
 const fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto');
 const {execFileSync}=require('node:child_process');
+const {checkMainRelease}=require('../scripts/check-main-release.cjs');
 const root=path.resolve(__dirname,'..'),pid=Number(process.env.LITHOS_PID||18533);
 const directory=path.join(os.homedir(),'Library/Application Support/Lithos/shares');
 const vaultRoot=path.join(os.homedir(),'Lithos Vault');
@@ -17,6 +18,7 @@ async function main(){
  const version=JSON.parse(await fs.readFile(path.join(root,'android/source-lock.json'),'utf8')).version;
  const e={pid,directory,vaultRoot,publish,directDownloads:true,source:'앱/오피스 스튜디오 Android 다운로드.md',title:'오피스 스튜디오 Android'};
  if(publish){
+  checkMainRelease({cwd:root});
   e.update=process.argv.includes('--update');if(e.update){const previous=JSON.parse(await fs.readFile(path.join(root,'publication/android/PUBLISHED.json'),'utf8'));e.directDownloads=e.directDownloads||previous.downloadMode==='lithos-attachments';if(!e.directDownloads){try{const saved=JSON.parse(await fs.readFile(path.join(root,'publication/android/DOWNLOADS.json'),'utf8'));e.directDownloads=saved.mode==='lithos-attachments'&&saved.page===previous.url;}catch(error){if(error.code!=='ENOENT')throw error;}}e.previousHash=previous.contentSHA256;e.previousURL=previous.url;e.previousToken=new URL(previous.url).pathname.split('/').at(-1);}
   const build=JSON.parse(await fs.readFile(path.join(root,'release/android',version,'BUILD-android.json'),'utf8'));
   if(basicChecks){

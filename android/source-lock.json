@@ -5,7 +5,7 @@
   "apps": {
     "sheet": {
       "repository": "beaur8-prog/sheet-studio",
-      "ref": "codex/android-1.0.7",
+      "ref": "main",
       "sourceCommit": "206c5bc6206677e0beec264fb6a4b33e6999aa14",
       "version": "1.0.7",
       "versionCode": 8,

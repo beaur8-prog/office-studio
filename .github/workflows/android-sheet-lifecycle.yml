@@ -1,7 +1,8 @@
 name: Sheet Android real window and exit regression
 on:
+  workflow_dispatch:
   push:
-    branches: [codex/android-sheet-gesture-zoom-20261110]
+    branches: [main]
     paths:
       - .github/workflows/android-sheet-lifecycle.yml
       - android/app/**
