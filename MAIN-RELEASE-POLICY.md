@@ -17,7 +17,7 @@ Android 제품 호스트 파일은 최신 원격 main(021e44d)의 Slide 가져�
 
 1. 앱 기능 변경을 해당 앱의 main에 먼저 반영하고 테스트한다. 이 Sheet 대화에서 관리하는 렌더러 기준은 `beaur8-prog/sheet-studio` main이다. Word/Slide의 소스 저장소는 이번 통합에서 수정하지 않고 기존 정확한 커밋을 유지했다.
 2. 배포 저장소의 main에 호스트 변경, 플랫폼별 버전, 원본 커밋·체크섬을 반영한다. Windows의 `suite-lock.json`, Mac의 `mac/suite-lock.json`, Android의 `android/source-lock.json`은 각각의 플랫폼 버전을 관리한다. 하나의 플랫폼 업데이트로 다른 플랫폼 버전·APK·서명을 덮어쓰지 않는다.
-3. 원격 main을 가져오고 main에서 `npm run release:check`를 실행한다. 과거 태그를 재사용할 때는 `npm run release:check -- <태그>`로 그 커밋이 main에 포함됐는지 확인한다. 임시 브랜치의 QA·개발 빌드는 허용하지만 공개 배포의 기준은 main이다.
+3. 원격 main을 가져오고 main에서 `npm run release:check`를 실행한다. 과거 태그를 재사용할 때는 `npm run release:check -- <태그>`로 그 커밋이 main에 포함됐는지 확인한다. 임시 브랜치의 QA·개발 빌드는 허용하지만 공개 배포의 기준은 main이다. Windows·Mac 통합본은 `npm run release:check -- --target win` 또는 `--target mac`으로 앱별 고정 태그가 잠금 파일의 커밋을 가리키고 해당 커밋이 앱의 GitHub `main`에 포함됐는지도 확인한다. 이 검사에는 인증된 GitHub CLI가 필요하다.
 4. 명시적인 배포 요청에 따라 main의 고정 커밋에서 빌드·검증하고 게시한다. 준비한 최종 버전·소스·검증 결과·게시 기록도 main에 커밋·푸시한다. 새 태그는 main에 포함된 커밋을 가리킨다. 기존 태그·공개 자산을 다른 바이트로 옮기거나 덮어쓰지 않는다.
 5. 리토스의 기존 페이지 식별자와 다운로드 정책을 유지한다. Android는 현재 로컬 APK 첨부 방식이며 GitHub APK 업로드·통합 ZIP을 새로 만들지 않는다.
 
