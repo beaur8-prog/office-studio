@@ -6,4 +6,4 @@ Office Studio 1.0.16 Windows x64
 
 설치된 앱은 도움말의 ‘업데이트 확인…’에서 앱별로 업데이트할 수 있습니다. 새로 설치하려면 첨부된 Windows 통합 설치 파일을 실행하세요.
 
-[Windows 다운로드 및 설치 안내](https://threatened-sub-counsel-switched.trycloudflare.com/s/b448bde7b88792d8776c7f6a908e88891c473d4b5f6cace2)
+[Windows 다운로드 및 설치 안내](https://beaur8-prog.github.io/office-studio/)

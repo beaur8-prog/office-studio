@@ -1,6 +1,6 @@
 # 모든 플랫폼의 최종 배포 기준: main
 
-2026-12-12부터 Office Studio의 Windows·Mac·Android 배포 소스, 플랫폼별 잠금 파일과 최종 검증 기록을 main에 반영한다. 새 배포를 별도 브랜치에만 남기지 않는다. 공개 배포와 리토스 갱신은 사용자의 별도 **“배포해줘”** 요청이 있을 때만 수행한다.
+2026-12-12부터 Office Studio의 Windows·Mac·Android 배포 소스, 플랫폼별 잠금 파일과 최종 검증 기록을 main에 반영한다. 새 배포를 별도 브랜치에만 남기지 않는다. 공개 배포와 다운로드 페이지 갱신은 사용자의 별도 **“배포해줘”** 요청이 있을 때만 수행한다.
 
 ## 이번 통합 기준
 
@@ -19,6 +19,6 @@ Android 제품 호스트 파일은 최신 원격 main(021e44d)의 Slide 가져�
 2. 배포 저장소의 main에 호스트 변경, 플랫폼별 버전, 원본 커밋·체크섬을 반영한다. Windows의 `suite-lock.json`, Mac의 `mac/suite-lock.json`, Android의 `android/source-lock.json`은 각각의 플랫폼 버전을 관리한다. 하나의 플랫폼 업데이트로 다른 플랫폼 버전·APK·서명을 덮어쓰지 않는다.
 3. 원격 main을 가져오고 main에서 `npm run release:check`를 실행한다. 과거 태그를 재사용할 때는 `npm run release:check -- <태그>`로 그 커밋이 main에 포함됐는지 확인한다. 임시 브랜치의 QA·개발 빌드는 허용하지만 공개 배포의 기준은 main이다. Windows·Mac 통합본은 `npm run release:check -- --target win` 또는 `--target mac`으로 앱별 고정 태그가 잠금 파일의 커밋을 가리키고 해당 커밋이 앱의 GitHub `main`에 포함됐는지도 확인한다. 이 검사에는 인증된 GitHub CLI가 필요하다.
 4. 명시적인 배포 요청에 따라 main의 고정 커밋에서 빌드·검증하고 게시한다. 준비한 최종 버전·소스·검증 결과·게시 기록도 main에 커밋·푸시한다. 새 태그는 main에 포함된 커밋을 가리킨다. 기존 태그·공개 자산을 다른 바이트로 옮기거나 덮어쓰지 않는다.
-5. 리토스의 기존 페이지 식별자와 다운로드 정책을 유지한다. Android는 현재 로컬 APK 첨부 방식이며 GitHub APK 업로드·통합 ZIP을 새로 만들지 않는다.
+5. Windows는 공개 릴리스 확인 후 `publication/downloads-ready.md`를 `main`에 반영하고 [고정 다운로드 페이지](https://beaur8-prog.github.io/office-studio/)를 확인한다. 이 커밋에는 `[skip ci]`를 넣지 않는다. 자동 배포를 건너뛰었다면 `windows-pages.yml`을 `main`에서 수동 실행한다. Mac과 Android는 리토스 페이지에서 제공하며, Android는 로컬 APK를 첨부한다.
 
 Android 게시 스크립트는 실제 `--publish` 작업을 하기 전에 main 및 origin/main 일치를 검사한다. Sheet의 데스크톱 릴리스 워크플로도 main에서 실행하고 main에 포함된 태그만 빌드·업로드한다. 개발 브랜치에서의 읽기 전용 확인·QA는 게시 검사와 구분한다.

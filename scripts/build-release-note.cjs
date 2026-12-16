@@ -130,7 +130,7 @@ ${build.sha256}
 
 ## 공유 페이지 이용 안내
 
-이 문서는 리토스의 읽기 전용 공유 페이지입니다. 별도 로그인 없이 볼 수 있습니다. 공유 호스트의 실행·네트워크 상태에 따라 연결이 일시적으로 중단될 수 있으며, 설치 파일은 위 GitHub 릴리스에서도 받을 수 있습니다.
+Windows 설치 안내는 별도 로그인 없이 볼 수 있습니다. 설치 파일과 체크섬은 위 GitHub 릴리스에서 받을 수 있습니다.
 `;
   await fs.mkdir(path.join(root,'publication'),{recursive:true});
   await fs.writeFile(path.join(root,'publication/downloads-ready.md'),body);

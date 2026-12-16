@@ -2,7 +2,7 @@
 
 모든 플랫폼의 최종 배포 소스·잠금 파일·검증 이력은 **main**에서 관리합니다. [main 통합 기준과 배포 절차](MAIN-RELEASE-POLICY.md).
 
-[리토스 배포 페이지](https://threatened-sub-counsel-switched.trycloudflare.com/s/b448bde7b88792d8776c7f6a908e88891c473d4b5f6cace2) · [Windows 설치 파일](https://github.com/beaur8-prog/office-studio/releases/download/v1.0.16/Office-Studio-1.0.16-win-x64-Setup.exe)
+[Windows 배포 페이지](https://beaur8-prog.github.io/office-studio/) · [Windows 설치 파일](https://github.com/beaur8-prog/office-studio/releases/download/v1.0.16/Office-Studio-1.0.16-win-x64-Setup.exe)
 
 [Mac 리토스 배포 페이지](https://threatened-sub-counsel-switched.trycloudflare.com/s/7ef9c9402c857485a69bb9e8e0c441f57e1025bc8dd9d002) · [Mac Apple Silicon 설치 파일](https://github.com/beaur8-prog/office-studio/releases/download/mac-v1.0.8/Office-Studio-1.0.8-mac-arm64-Setup.pkg) · [Mac 배포 안내](publication/mac/downloads-ready.md)
 
@@ -75,4 +75,4 @@ Windows Setup 빌드에는 NSIS와 7-Zip이 필요합니다. 도구가 PATH에 �
 
 Windows 검증은 `previous-apps-lock.json`에 고정한 직전 정식 앱에서 실제 업데이트 도우미로 변경된 앱을 설치하고, 새 창 실행·정상 종료·업데이트 모듈 포함 여부도 확인합니다. 버전이 같은 앱은 통합 설치·재설치·제거 검사에 포함하고 업데이트 대상으로 표시하지 않습니다. 결과와 정확한 설치 파일 SHA-256은 Actions 검증 기록으로 보관합니다.
 
-공개 다운로드는 [Office Studio 릴리스](https://github.com/beaur8-prog/office-studio/releases)에서 제공합니다. 리토스 배포 문서 본문은 `publication/downloads-ready.md`에 보관하며 `node scripts/build-release-note.cjs`로 버전·파일 크기·체크섬을 반영합니다.
+공개 다운로드는 [Office Studio 릴리스](https://github.com/beaur8-prog/office-studio/releases)에서 제공합니다. Windows 배포 페이지의 원본은 `publication/downloads-ready.md`입니다. `node scripts/build-release-note.cjs`로 버전·파일 크기·체크섬을 반영한 뒤 `main`에 올리면 GitHub Pages가 같은 주소를 갱신합니다.

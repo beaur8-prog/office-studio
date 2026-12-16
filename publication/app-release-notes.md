@@ -6,4 +6,4 @@
 
 세 앱은 각각 GitHub `main`에 반영된 커밋에서 빌드했습니다. 설치 후 도움말의 ‘업데이트 확인…’에서 앱별로 업데이트할 수 있습니다.
 
-[Windows 설치 및 자동 업데이트 안내](https://threatened-sub-counsel-switched.trycloudflare.com/s/b448bde7b88792d8776c7f6a908e88891c473d4b5f6cace2)
+[Windows 설치 및 자동 업데이트 안내](https://beaur8-prog.github.io/office-studio/)
